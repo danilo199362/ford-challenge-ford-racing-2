@@ -1,0 +1,466 @@
+﻿FORD CHALLENGE 0.8.32 PER FORD RACING 2 (PC 2004)
+
+Lingue dei testi in gioco
+
+Il gioco usa la lingua già selezionata in Ford Racing 2. Sono disponibili
+inglese (britannico e americano), tedesco, francese, italiano, spagnolo,
+portoghese, ceco, polacco e russo. Le due varianti inglesi condividono
+i testi aggiunti. I nomi propri dei modelli e dei circuiti importati restano
+quelli del catalogo. Non cambiano voci, regole di gara e salvataggi.
+
+Per il supporto completo installa, a gioco chiuso, la patch 25.97 della tua
+edizione e l'espansione 3.1.95. Se usi Ford Challenge aggiorna poi alla
+0.8.32. La patch base funziona anche da sola. Per ceco, polacco e russo
+servono i file originali del gioco in LANGUAGE e la coppia fontdata e
+fontbase in FONTS con estensione cz, po o ru. Se manca un file di questi
+tre pacchetti viene usato l'inglese. Nessuna modifica al registro.
+
+Installazione e aggiornamento
+Servono la patch 25.97 pubblica o privata e l'espansione 3.1.95 o
+versioni successive compatibili. Se hai già la 3.1.95, lasciala installata.
+Su una copia pulita puoi installare direttamente la patch 25.97, poi
+l'espansione 3.1.95 e infine Ford Challenge 0.8.32.
+Chiudi il gioco, apri Installa Ford Challenge 0.8.32.exe, scegli la cartella
+con fr2.exe e premi Install / Update. Puoi aggiornare dalla 0.8.21
+alla 0.8.31, inclusa la 0.8.21 R2, senza disinstallare la mod.
+Per importare i premi serve la cartella
+di Ford Racing 3. Se richiesto, indica quella che contiene fr3.exe.
+L'installer converte le immagini sul PC. Avvia il gioco dal solito
+collegamento e scegli il tuo pilota.
+
+Ford Challenge 0.8.31
+FC63   F-150 Flareside 4x4     Rovine del Tempio inverso   Gara standard
+Tre giri a tutte le difficoltà. Cinque avversari a Facile e Medio,
+sette a Difficile. Le altre 72 sfide restano invariate.
+Se avevi già vinto FC63, conservi il risultato e i premi di Traiettoria.
+Le nuove vittorie in FC63 valgono per Gara standard.
+Il gioco aggiorna il formato della carriera al prossimo salvataggio.
+Per tornare alle versioni precedenti conserva prima una copia dei file
+Pilota*.dat della cartella FordChallenge02.
+
+Ford Challenge 0.8.30
+FC63   F-150 Flareside 4x4     Rovine del Tempio inverso   Traiettoria
+FC64   F-100 del 1965          Vulcano inverso             Turbo
+Le due auto si scambiano di posto. Giri, avversari e altre 71 sfide
+restano invariati. Ogni sfida conserva il suo risultato. Ogni auto
+mantiene la difficoltà già sbloccata. Le nuove vittorie premiano
+il veicolo usato nella versione 0.8.30.
+Il gioco aggiorna il formato della carriera al prossimo salvataggio.
+Prima di giocare conserva una copia dei file Pilota*.dat della cartella
+FordChallenge02 per poter tornare alle versioni precedenti.
+
+Ford Challenge 0.8.29
+FC35   1971 GT70 Concept       Harbour Side inverso   Tecniche di guida
+       Un giro in solitaria con passaggi a punti.
+FC64   F-150 Flareside 4x4     Vulcano inverso        Turbo
+       Tre giri con sette avversari a ogni difficoltà.
+Restano invariate le altre 71 sfide e il numero di prove per modalità.
+Chi ha già vinto una delle due gare conserva risultato, crediti e livello
+ottenuto nella modalità precedente. Le nuove vittorie migliorano il livello
+della modalità giocata. Il gioco aggiorna la carriera quando salva.
+Per tornare alle versioni precedenti serve una copia dei vecchi progressi.
+
+Ford Challenge 0.8.28
+La FC22 con la Taurus Stock Car Class C passa da Duello a Tecniche di guida
+sull'Ovale 1 FR3 in senso normale. Percorri un giro da solo e attraversa
+i passaggi per fare punti. Le altre 72 gare restano invariate.
+Se avevi già vinto questa sfida conservi il risultato e gli sblocchi
+precedenti. Le nuove vittorie in FC22 valgono per Tecniche di guida.
+Il gioco aggiorna il formato della carriera al prossimo salvataggio.
+Per tornare alle versioni precedenti serve una copia dei vecchi progressi.
+
+Ford Challenge 0.8.27
+La sfida FC22 con la Taurus Stock Car Class C sull'Ovale 1 FR3 in senso
+normale passa da Inseguimento a Duello. Si corrono 4 giri a tutte le
+difficoltà. Le altre 72 gare restano invariate.
+Chi aveva già vinto FC22 conserva il risultato e il livello ottenuto in
+Inseguimento. Le nuove vittorie in FC22 valgono per Duello.
+L'installer lascia intatti i profili. Il gioco aggiorna il formato della
+carriera al successivo salvataggio. Le versioni precedenti non leggono
+il nuovo formato.
+
+Ford Challenge 0.8.26
+L'installer verifica l'edizione e la versione della patch, le funzioni
+dei moduli e i file che l'espansione ha registrato in fase di installazione.
+Per le versioni future conserva FR2-Backup-Expansion con manifest.txt.
+Le versioni da 3.1.87 a 3.1.92 sono riconosciute anche tramite le impronte
+dei moduli originali. Se un file risulta mancante o diverso, reinstalla
+il componente indicato nella stessa cartella del gioco.
+Le versioni successive devono mantenere le interfacce e i formati compatibili.
+Schede, difficoltà, salvataggi e regole di gioco restano quelli della 0.8.25.
+
+Ford Challenge 0.8.25
+La carriera comprende 73 prove in 12 modalità. Gara standard ne ha 7,
+compresa la finale. Le altre modalità hanno 6 prove ciascuna.
+Auto, piste, versi e ordine di apertura delle tessere restano invariati.
+
+Le sei prove Drift
+FC07   2003 Falcon XR8           Lost Village         normale
+FC18   SVT Lightning Concept     Bay Bridge           inverso
+FC25   '72 Ranchero GT           Mountain Drive       normale
+FC36   2004 Mondeo ST220         The Railroad         inverso
+FC52   '68 Mustang GT            Club Raceway         normale
+FC69   1973 Escort RS2000        White Sands          inverso
+
+La prima è in SFIDA GLOBALE e si apre a 4 crediti. Puoi ottenerli, ad
+esempio, con due vittorie a Medio in due sfide diverse. Accumula punti
+in derapata e supera il traguardo nel senso di gara prima dello scadere
+del tempo, dopo aver raggiunto l'obiettivo. Valgono i limiti e i punteggi
+dell'espansione installata per la difficoltà scelta. Corri da solo.
+Il valore di due giri nelle schede tecniche serve al motore di gioco.
+Il limite effettivo è il tempo complessivo della prova.
+
+Con un profilo nuovo o sovrascritto Drift è bloccata in Collezione Ford
+e a schermo suddiviso. Per abilitarla vinci una delle sei prove Drift a
+qualsiasi difficoltà. Alla prima vittoria compare la schermata di sblocco
+della modalità con il simbolo e il nome DRIFT. La gara in Ford Challenge
+non assegna emblemi né record di Collezione Ford.
+
+Chi aggiorna conserva i premi precedenti e le vittorie sulle sei tessere.
+Con un profilo parziale occorre vincere una prova Drift anche se la tessera
+era stata completata con la vecchia modalità. Per le carriere già completate
+su tutte le 73 tessere Drift è disponibile al caricamento. I vecchi trofei
+già riconosciuti restano validi. Conserva una copia dei progressi prima
+di tornare a versioni precedenti, che non leggono i nuovi salvataggi.
+L'installer aggiorna anche le schede di gara modificate dalla nuova versione.
+
+Versioni precedenti
+Ford Challenge 0.8.24
+Le 7 sfide di Tecniche di guida e le 6 di Inseguimento mostrano la
+classifica a punti della modalità anche fuori dai primi cinque, come
+le 6 prove di Fuori Secondi. Il gioco calcola i punti, registra i
+risultati da classifica e gestisce i commenti vocali originali.
+La correzione vale dalle prossime gare. I punti scartati in precedenza
+non sono recuperabili. I progressi e i premi già ottenuti restano validi.
+I record sul giro, Traiettoria, la Collezione Ford e l'espansione
+restano invariati.
+
+Ford Challenge 0.8.23
+Nelle sei sfide Fuori Secondi la schermata finale mostra la classifica
+a punti. Ogni orologio toglie un secondo al tempo del giro. Il gioco
+calcola i punti e gestisce i commenti vocali con le regole originali.
+I risultati che entrano nei primi cinque vengono registrati nella
+classifica di Fuori Secondi. I record del giro restano invariati.
+La modifica vale per le prossime gare. I punti delle gare precedenti
+non si possono ricostruire dai soli sblocchi del profilo.
+Traiettoria, Collezione Ford ed espansione restano invariate.
+
+Ford Challenge 0.8.22
+Questa versione include la correzione della 0.8.21 R2, senza ulteriori
+modifiche al gioco.
+Alla prima vittoria su Route 50, per ciascun senso di marcia, la mod
+mostra la schermata di sblocco anche se il gioco base considera la pista
+già disponibile. La stessa correzione vale per le altre piste originali.
+Se il gioco ha già preparato il messaggio, la mod lo conserva senza
+duplicarlo. I versi già ottenuti restano sbloccati e non viene mostrato
+un avviso retroattivo. Non occorre ricreare il pilota.
+Il catalogo delle gare e il formato dei salvataggi sono invariati.
+
+Ford Challenge 0.8.21
+Se dopo aver sostituito un pilota tutte le sfide risultano bloccate,
+aggiorna la mod e seleziona di nuovo quel pilota. Non serve azzerarlo.
+Una carriera nuova parte da Leggende viventi con la Ford '49.
+Sono disponibili anche la Crown Victoria in Americane e la F-100 del
+1956 in Fuoristrada. La Collezione resta bloccata fino alle vittorie.
+
+Nelle installazioni in Programmi o senza accesso in scrittura alla
+cartella della carriera, la mod usa %LOCALAPPDATA%\FordChallenge02
+con una sottocartella distinta per percorso di installazione.
+Per ciascun pilota senza dati locali legge i progressi già esistenti
+nella cartella del gioco. Dopo il primo salvataggio locale questi nuovi
+dati hanno la precedenza anche se il profilo è stato azzerato.
+Il formato dei progressi è quello della 0.8.20.
+
+L'installer prepara le 219 schede di gara (73 prove per 3 difficoltà)
+in DATA\ASCII\GAMEPLAY. Il gioco le apre in lettura senza dover creare
+file di gara temporanei in Programmi. La disinstallazione rimuove le
+schede invariate. Regole, premi e difficoltà delle gare sono invariati.
+
+Ford Challenge 0.8.20
+Le foto di sblocco dei 14 circuiti importati sono prive della freccia.
+La mappa e il senso di marcia sotto il nome della pista restano invariati.
+L'installer crea 26 anteprime F20_*.dxg e rimuove le vecchie anteprime
+F19_*.dxg della mod se sono invariate.
+
+La sfida FC06 con la Escort RS2000 del 1973 su Logging Company in senso
+inverso passa da Inseguimento a Eliminazione. A Facile e Medio si corrono
+3 giri con 5 avversari, a Difficile 4 giri con 7 avversari.
+Chi aveva già vinto FC06 conserva il risultato, la difficoltà raggiunta
+e l'accesso a Inseguimento. Non serve ricominciare la carriera.
+Se prevedi di tornare alla 0.8.19, conserva una copia di SAVEDATA prima
+di giocare. La 0.8.19 non legge i progressi salvati dalla 0.8.20.
+
+Ford Challenge 0.8.19
+La prima vittoria che apre un nuovo senso di marcia su una delle 14 piste
+importate mostra la schermata di sblocco di Ford Racing 2. Il nome della
+pista e il senso di marcia accompagnano la foto del circuito e la mappa.
+Premi Invio per passare al premio successivo. Lo stesso verso non viene
+annunciato di nuovo migliorando la difficoltà o ripetendo una gara.
+I percorsi già sbloccati restano disponibili senza avvisi retroattivi.
+
+L'installer legge le foto dall'archivio locale GRAPHICS\GAME\TRACKS di
+Ford Racing 3 e le mappe da GRAPHICS\GAME\TRACKS2 dell'espansione.
+Crea 26 anteprime F19_*.dxg per i 28 versi. Per ciascuno dei due ovali
+la foto è comune ai due sensi. La disinstallazione rimuove le anteprime
+create dalla mod se sono invariate. Nessuna modifica alle gare o ai profili.
+
+Ford Challenge 0.8.18
+In tutte le sette prove di Eliminazione, a Facile e Medio si corrono
+3 giri con 5 avversari. A Difficile si corrono 4 giri con 7 avversari.
+Prima della finale escono due piloti per giro. L'ultimo giro si disputa
+tra i due finalisti. La segnalazione delle posizioni a rischio segue
+la stessa regola del gioco originale.
+In tutti i sette Duelli della carriera il risultato mostra i giri vinti
+sul totale previsto dalla sfida. Una vittoria completa indica 4 / 4.
+La Collezione Ford conserva i propri conteggi. Nessun reset richiesto.
+
+Ford Challenge 0.8.17
+Le 73 schede usano le diciture VEICOLO, PISTA e MODALITÀ in maiuscolo
+e i simboli di stato con i colori del gioco. Le sei gare a tempo riportano
+SFIDA A TEMPO. Il senso inverso è indicato da (INV.) o (R) per le piste
+con nomi lunghi. I giri, il nome completo del veicolo e il senso di marcia
+sono nel riepilogo prima della gara. Il segno di spunta ha il colore
+della difficoltà vinta. Le regole di sblocco restano invariate.
+
+Nella Collezione trofei il dettaglio delle 14 coppe competizione e dei
+7 scudetti importati usa anteprime da 148 x 148 pixel come i 28 gettoni.
+Le icone nella fila restano piccole e i premi da vincere restano oscurati.
+L'installer legge modelli e texture locali di Ford Racing 3 nelle cartelle
+3DDATA\UI\CMP_* e SHD_* e usa il livello più dettagliato di ogni materiale.
+Le anteprime mantengono le proporzioni del modello con illuminazione
+calcolata durante l'installazione e bordi antialias. I file originali
+di Ford Racing 3 non vengono modificati.
+
+Ford Challenge 0.8.16
+Quando ottieni una delle 24 vetture importate, il premio mostra l'auto
+su fondo trasparente con il contorno luminoso. Le immagini in gara,
+le tessere di selezione e i file originali dell'espansione restano invariati.
+Per i 28 gettoni l'installer legge le texture da 256 x 256 pixel dei modelli
+in 3DDATA\UI\TOK_* di Ford Racing 3 e le converte per la finestra dei premi.
+Anche il dettaglio dei gettoni già ottenuti nella Collezione trofei usa
+le nuove immagini. Le icone piccole restano quelle di prima.
+Seleziona la cartella completa di Ford Racing 3 anche per aggiornare
+una versione precedente. I progressi e i requisiti dei premi restano invariati.
+
+Ford Challenge 0.8.15
+Il Riepilogo conta 60 percorsi, uno per ciascun senso dei 30 circuiti.
+La percentuale complessiva usa lo stesso conteggio anche per le carriere
+già salvate. Non serve ricominciare le sfide.
+
+Ford Challenge 0.8.14
+Ogni sfida assegna 1 punto a Facile, 2 a Medio o 3 a Difficile.
+Conta solo la vittoria migliore per ciascuna delle 73 prove, comprese
+quelle con auto importate e quelle con vetture ripetute. Passando da Medio
+a Difficile guadagni 1 punto. Il massimo è 219 punti.
+Dilettante richiede 11 punti, Semi Pro 32, Pro 69 ed Esperto 140.
+Leggenda Ford richiede entrambi i trofei principali. Prima di quel traguardo
+il progresso verso l’ultima medaglia si ferma al 99%.
+La mod ricalcola il grado dal profilo esistente. Può cambiare rispetto
+al vecchio conteggio. Le sfide vinte e i gettoni ottenuti rimangono validi.
+Ogni nuovo gettone compare tra i premi di fine gara con immagine grande,
+nome della serie e numero. Premi Invio per proseguire. I gettoni già vinti
+rimangono consultabili nella Collezione trofei senza ripetere l’avviso.
+
+Ford Challenge 0.8.13
+In Collezione Ford la difficoltà disponibile segue il miglior risultato
+ottenuto con la vettura nella Ford Challenge. Se vinci con l’Explorer a
+Difficile e poi con un altro veicolo a Medio, l’Explorer conserva Difficile.
+Modalità e verso del percorso devono essere sbloccati, anche solo a Facile.
+A schermo suddiviso vale il livello comune alle due auto. Super difficile
+richiede sempre tutte le 73 prove vinte a Difficile. Puoi usare il tuo
+profilo già salvato.
+
+Ford Challenge 0.8.12 revisione 1
+Super difficile si sblocca solo quando il pilota ha vinto a Difficile
+tutte le 73 prove della Ford Challenge. Anche le prove con la stessa
+auto contano separatamente. Se hai vinto una prova soltanto a Facile
+o Medio, ripetila a Difficile. Conta il risultato migliore di ogni prova.
+Quando ottieni l’ultima vittoria richiesta compare l’avviso di sblocco.
+La regola vale anche per le carriere già salvate. Non serve azzerarle.
+Restano in vigore i limiti delle singole modalità di gara della patch.
+
+Ford Challenge 0.8.12
+Dopo i premi per auto, percorso e modalità, il gioco mostra la schermata
+originale di nuova sfida per ogni gara appena aperta. La schermata mostra
+la vettura della nuova prova, la modalità, la pista e l’eventuale verso inverso.
+Se una vittoria apre più prove, conferma ciascun avviso per passare al
+successivo. Se una prova si apre sia per i punti sia per il completamento
+della gara precedente nello stesso tema, compare una sola volta.
+
+L’avviso riguarda le nuove aperture. Le prove già disponibili prima
+dell’aggiornamento restano aperte e non vengono annunciate di nuovo.
+Non serve ricreare il profilo. Le regole di sblocco non cambiano.
+Nel registro Sessione.log ogni riga "New challenge" identifica una prova
+appena aperta e riporta il codice della gara, la vettura, la pista e il verso.
+
+Ford Challenge 0.8.11
+Questa versione separa la carriera dalla Collezione. Turbo, Sorpasso e
+Staffetta partono bloccate su un profilo nuovo o ricreato. Vinci una prova
+della modalità nella Ford Challenge per renderla disponibile. Sbloccare
+Gara standard non sblocca le altre tre modalità.
+
+Il gioco e l'espansione gestiscono emblemi, coppe delle modalità e nomi
+degli avversari in gara. La mod conserva le sfide, le regole di Eliminazione
+della carriera, i premi delle prove e i vincoli del profilo.
+La Sfida a tempo della Collezione usa di nuovo il comportamento del gioco.
+
+Il modulo si chiama ora plugins\FordCareer.asi. L'installer sostituisce
+il vecchio modulo e ritira le tre immagini duplicate di sua proprietà.
+Non rinominare il modulo e non lasciare installata una seconda copia.
+Di norma la carriera rimane in SAVEDATA\FordChallenge02. L'espansione usa
+SAVEDATA\FR2Collection311 per i risultati delle tre modalità.
+La mod legge le coppe complete per il progresso finale e mantiene il
+credito delle coppe già completate nella vecchia carriera. I risultati
+registrati solo nella mod precedente non vengono copiati nell'espansione
+e potrebbero quindi mancare nella schermata della Collezione.
+
+Ford Challenge 0.8.10 (regole dei giri sostituite dalla 0.8.18)
+In Eliminazione nella Ford Challenge, la mod conta le auto che hanno
+tagliato il traguardo e applica una sola eliminazione di gruppo per giro.
+A Facile e Medio escono 1, 1 e 2 piloti. A Difficile e Super difficile
+ne escono 2 a ogni giro. Il quarto giro decide il vincitore tra i due
+finalisti. Il riepilogo usa solo le sei righe previste dal gioco.
+Dopo i risultati si passa direttamente agli eventuali premi senza aprire
+la tabella dei record per queste prove. La Collezione Ford resta invariata.
+Sessione.log registra griglia, giro, eliminati, superstiti e risultato.
+
+Ford Challenge 0.8.9
+Alla prima vittoria in Staffetta, Turbo o Sorpasso compare la modalità
+vinta con il suo emblema, indipendentemente da Gara standard.
+Non viene più annunciata una seconda vettura della vecchia carriera.
+In Staffetta il premio è il modello della sfida anche dopo il cambio.
+Sotto il nome dell’auto compaiono le difficoltà conquistate. Vincendo
+a Difficile si ottengono Facile, Medio e Difficile. Gli sblocchi già
+registrati rimangono validi e gli avvisi non vengono ripetuti.
+Per aggiornare dalla 0.8.8 premi Install / Update a gioco chiuso.
+
+Ford Challenge 0.8.8
+Questa versione include le correzioni della 0.8.7 revisione 1.
+Non serve disinstallare la mod o azzerare il profilo.
+Il livello scelto nel riepilogo vale anche per il risultato e il premio.
+Alla prima conquista di un modello importato e quando ne migliori il livello,
+il gioco mostra il premio con il nome e l'immagine del modello.
+Una vittoria apre anche la tessera successiva dello stesso tema. Gli sblocchi
+a crediti restano attivi. Per la finale servono sempre le altre 72 vittorie.
+Le prove già vinte contano subito al caricamento del profilo.
+
+Ford Challenge
+La fila dei temi comprende 16 categorie. Scorri a destra o a sinistra per passare tra i due gruppi di otto cerchi.
+I nove nuovi temi sono Storiche, Americane, Pick-up, Coupé, Sfida globale, Focus vs GT, Rally e pick-up, Le dimensioni contano, Il mondo GT.
+Le prime 59 prove usano 59 vetture diverse. Sui 12 circuiti fuoristrada
+si corre una volta in ogni verso, sempre con uno degli 11 fuoristrada.
+Su strada e ovali gareggiano 48 modelli. Tredici varianti ospitano due
+sfide, ciascuna con vettura e modalità diverse. Le quattro Stock Car A,
+B, C e D disputano una prova ciascuna su un ovale. Dopo le prime 72
+vittorie si apre FC73 con la Ford GT su Rock City Raceway inverso.
+Ogni tessera vettura corrisponde a una prova. Le prove dello stesso modello
+hanno una tessera ciascuna: scegli quella desiderata leggendo pista, modalità
+e codice FC. Le frecce cambiano pagina. Confermando una prova disponibile,
+senti l'annuncio originale e passi al riepilogo della sfida. Usa le frecce
+per scegliere Facile, Medio o Difficile e seleziona il comando di partenza.
+Con Indietro torni alla tessera selezionata.
+In tutte le sei sfide Turbo corri per 3 giri contro 7 avversari a ogni difficoltà.
+In Gara standard si corrono 3 giri. In Eliminazione si corrono 3 giri a
+Facile e Medio e 4 a Difficile. In entrambe le modalità affronti 5 avversari
+a Facile e Medio, 7 a Difficile. La tua auto si aggiunge a questi avversari.
+La carriera comprende 73 prove e 59 vetture. In Fuori Secondi ogni orologio raccolto sottrae un
+secondo al tempo sul giro.
+
+Dalla 0.8.6 la prova della F-150 Flareside 4x4 su Vulcano inverso è una
+sfida di Tecniche di guida. Se l'hai già vinta, la vittoria resta valida
+e conservi anche il livello di Traiettoria già ottenuto. I progressi
+salvati con la 0.8.6 richiedono questa versione o una successiva compatibile.
+
+Le prime tre prove prestano
+la vettura per la gara. Una vittoria assegna auto, modalità e verso di pista
+alla difficoltà scelta e a quelle inferiori. La prova della Crown Victoria
+assegna Gara standard e Route 50 inverso. Il senso normale è un altro premio.
+
+Tempi sul giro
+La Ford Challenge mostra il tempo della prova nella schermata dei risultati.
+Le vittorie assegnano i premi della carriera. I tempi delle sfide restano
+fuori dalla classifica dei record del pilota.
+
+Collezione Ford e Multigiocatore
+Usa i menu del gioco per consultare i contenuti del profilo. Le selezioni
+bloccate sono grigie. Le vittorie in Challenge rendono disponibili i premi
+nella Collezione. Schermo suddiviso usa i contenuti del pilota attivo.
+La LAN richiede tutte le vetture, tutte le modalità e i due versi di ogni
+pista sul profilo di ogni partecipante.
+
+Emblemi dei circuiti e coppe della Collezione Ford
+Per tutte le 12 modalità vinci in singolo nella Collezione Ford in entrambi
+i versi dello stesso circuito. L'espansione registra l'emblema e assegna
+la coppa della modalità al trentesimo circuito.
+
+Dettagli pilota > Riepilogo
+Auto, percorsi e modalità mostrano i premi disponibili per il pilota selezionato.
+Ogni senso sbloccato vale un percorso. Ad esempio, Route 50 inverso vale
+1 su 60. Sbloccando anche Route 50 dritto si passa a 2 su 60. Migliorare
+la difficoltà o ripetere una gara nello stesso senso non aumenta il conteggio.
+
+Dettagli pilota > Trofei
+Scorri con le frecce e seleziona un premio per leggere i requisiti.
+Il gioco calcola i nuovi premi dalle vittorie registrate nel profilo.
+I numeri FC identificano le prove nel catalogo interno della Ford Challenge.
+
+La prima pagina contiene i sette scudetti originali di Ford Racing 2.
+Vinci tutte le prove del tema corrispondente per ottenere lo scudetto.
+Scudetti Ford Racing 3. Vinci le quattro prove della serie in qualsiasi
+ordine e a qualsiasi difficoltà. Accanto al nome trovi il numero di prove
+vinte. Il suggerimento indica l'auto, la pista e il verso della prima prova
+ancora da vincere in ordine di sblocco. Se la prova è ancora bloccata,
+avanza nella Ford Challenge per renderla disponibile.
+
+Gettoni Ford Challenge. Ogni pagina mostra un gettone per serie.
+Vinci a Difficile la prova indicata con l'auto, la modalità, il circuito
+e il verso che leggi sotto il nome del gettone.
+
+Coppe Competizione Ford. Completa il gruppo indicato a Medio o Difficile.
+Furia fuoristrada comprende tutte le 24 prove su sterrato. Una sfida
+classica comprende tutte le prove della classe Classic. Per le altre
+dodici coppe segui il tema indicato nel menu.
+Coppe Collezione Ford
+Nella seconda pagina seleziona l'emblema di Turbo, Sorpasso, Staffetta o Drift.
+Nel dettaglio vedi la sagoma della coppa e le istruzioni per ottenerla.
+Vinci in entrambi i versi su tutti i 30 circuiti nella stessa modalità
+per rivelare la coppa a colori.
+
+Premi finali della carriera
+Il trofeo Ford Challenge richiede tutte le 73 prove vinte, lo sblocco a
+Difficile delle 59 auto, delle 12 modalità e dei due versi dei 30 circuiti,
+i 28 gettoni, i 7 scudetti di serie e le 14 coppe Competizione Ford.
+Il trofeo Ford Collection richiede tutte le 12 coppe della Collezione,
+comprese le quattro dell’espansione. Si possono ottenere i due trofei in qualsiasi ordine.
+Con entrambi ottieni il trofeo finale e la medaglia Leggenda Ford.
+Super difficile richiede le 73 vittorie a Difficile, indipendentemente
+dalle coppe della Collezione Ford.
+Il gioco annuncia i premi con una finestra informativa e il
+pulsante OK. Gli avvisi sono registrati separatamente per ogni pilota.
+
+Profili
+Dalla 0.8.7 ogni pilota che ha già tutti e 3 i trofei, 7 scudetti e 8 coppe
+del gioco originale e non ha ancora un salvataggio della mod trova anche
+la nuova carriera completata, inclusi i premi finali. Gli altri piloti
+senza salvataggio della mod iniziano con la Collezione bloccata.
+La carriera della mod già salvata ha sempre la precedenza, anche quando
+è stata azzerata. Consultare un profilo non crea un file di progressi.
+I progressi della mod si trovano in SAVEDATA\FordChallenge02 o nella
+cartella personale indicata nelle note della 0.8.21. Sovrascrivere
+o eliminare un pilota dal gioco azzera anche la carriera di quello slot.
+Per iniziare una prova senza perdere progressi scegli uno slot libero.
+
+Disinstallazione
+Chiudi il gioco e riapri lo stesso installer. Seleziona la cartella di FR2 e
+premi Uninstall. Rimuove il modulo e le risorse che ha aggiunto e che sono
+ancora intatte. Al prossimo avvio si torna ai menu e agli sblocchi del gioco
+con la patch e l'espansione installate. I salvataggi del gioco e la carriera
+aggiuntiva restano disponibili.
+
+Sorgenti e segnalazioni
+Compila.ps1 ricostruisce il modulo, genera i nove cerchi
+aggiuntivi, esegue i test e
+crea l'installer. Servono Windows, Visual Studio Build Tools con C++ x86
+e il compilatore C# di .NET Framework 4.x.
+Per segnalare un problema indica slot del pilota, schermata e prova.
+Il registro Sessione.log si trova nella stessa cartella dei progressi della mod.
