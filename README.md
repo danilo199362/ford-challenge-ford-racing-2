@@ -1,30 +1,25 @@
-# Ford Racing 2 – Ford Challenge 0.8.32
+# Ford Racing 2 - Ford Challenge v0.8.40
 
-**[Download v0.8.32](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.32)** · [Release notes](RELEASE_NOTES.md) · [Source code](Sorgenti) · [Guida italiana](LEGGIMI.txt)
+[Download v0.8.40](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.40) · [Release notes](RELEASE_NOTES.md) · [Source code](Sorgenti) · [Guida italiana](LEGGIMI.txt)
 
-Install the packages in this order, with Ford Racing 2 (PC 2004) closed.
+[Public Patch 26.02](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v26.02) → [Expansion 3.1.98](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.98) → [Ford Challenge 0.8.40](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.40)
 
-[Public Patch 25.97](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.97) → [Expansion 3.1.95](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.95) → [Ford Challenge 0.8.32](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.32)
+Close Ford Racing 2 (PC 2004). Install the public patch and expansion first, then run the Ford Challenge installer in the same folder and select **Install / Update**. If prompted, select your local Ford Racing 3 folder containing `fr3.exe` to import reward images. Use Expansion 3.1.98 for the updated Drift limits.
 
-The public patch works on its own. Ford Challenge requires both the patch and the expansion. Choose the installer under **Assets** to play. The full ZIP includes the sources. Run `.\Compila.ps1` from the extracted folder in PowerShell with Visual Studio C++ x86 build tools and the .NET Framework C# compiler installed.
+## Novità
 
-## Prima release pubblica
+La carriera comprende 73 sfide su 30 piste in 12 modalità. Inseguimento passa a quattro avversari e Duello a tre in tre giri. La mod segnala gli sblocchi a difficoltà superiori, gli scudetti, le coppe Competizione e il trofeo Ford Challenge. Corregge anche la visualizzazione delle coppe Gara standard e Sfida a tempo. Puoi proseguire con il tuo pilota. Per gli avvisi contano i nuovi sblocchi.
 
-La mod propone 73 sfide su 30 piste in 12 modalità, inclusa Drift. I progressi sono separati per pilota. Vincendo tutte le sfide a Difficile si sblocca Super difficile.
+A gioco chiuso installa i pacchetti nella stessa cartella di Ford Racing 2 PC 2004. La patch pubblica funziona anche da sola. Per Ford Challenge installa prima la patch e l’espansione. Se richiesto, indica la cartella di Ford Racing 3 che contiene `fr3.exe`.
 
-### Installazione
+## Build
 
-1. A gioco chiuso installa la patch pubblica 25.97 e poi l'espansione 3.1.95.
-2. Avvia l'installer di Ford Challenge 0.8.32 e seleziona la cartella che contiene `fr2.exe`.
-3. Premi **Install / Update**. Se richiesto, indica la cartella di Ford Racing 3 che contiene `fr3.exe` per importare le immagini dei premi.
-4. Avvia il gioco, seleziona il profilo e apri Ford Challenge. Chi aggiorna dalla 0.8.31 può continuare la carriera esistente.
+Run `.\Compila.ps1` in PowerShell with Visual Studio C++ x86 build tools and the .NET Framework C# compiler. The script runs the career tests and builds the installer.
 
-Per rimuovere la mod, chiudi il gioco e seleziona **Uninstall** dallo stesso installer. La patch, l'espansione e i progressi restano disponibili.
+## Changes since 0.8.32
 
-### Sorgenti e compilazione
-
-Il [catalogo delle sfide](Sorgenti/sfide.tsv), i [test](Sorgenti/Test.c) e il [codice delle traduzioni](Sorgenti/Lingue.h) sono nella cartella `Sorgenti`. Su Windows servono Visual Studio Build Tools con C++ x86 e il compilatore C# di .NET Framework. Esegui `.\Compila.ps1` dalla cartella estratta.
-
-## Languages
-
-The new in-game text follows the language selected in Ford Racing 2. English (UK and US), German, French, Italian, Spanish, Portuguese, Czech, Polish and Russian are supported. Czech, Polish and Russian require the corresponding original language and font files. Voice recordings are unchanged.
+- **Drafting** now uses four opponents. **Duel** uses three opponents over three laps. Several event assignments have changed, including the Focus Rally Car at Logging Company and the RS200 at Oil Refinery.
+- FC69 on White Sands reverse uses the off-road Drift rules from Expansion 3.1.98. The Escort RS2000 has 2:30 to score 5,000 on Easy, 7,500 on Medium or 9,900 on Hard and cross the finish line.
+- The vehicle reward screen returns when you unlock a higher difficulty for a car. New awards get individual notifications for the seven series badges, fourteen competition cups and the Ford Challenge trophy.
+- The Ford Collection cabinet and summary now check directional wins for Standard Race and Time Attack. This prevents a single legacy flag from showing an unearned cup. Completed imported progress is retained.
+- Existing careers can continue. Award notifications appear for new unlocks. Back up your profile before updating if you plan to return to an earlier version.

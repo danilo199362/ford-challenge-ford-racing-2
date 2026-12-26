@@ -13,6 +13,12 @@ typedef struct {int car,track,mode,rev,laps,bots;} Race;
 #define NR ((int)(sizeof races/sizeof *races))
 #define NM 12
 enum { LegacyModes=11, DriftMode=11 };
+// Supply the current career difficulty only for solo off-road Drift.
+// The expansion owns the clock, target and scoring for all menus.
+static int driftGrade38(int event,Race r,int level){
+    return event>=0&&event<NR&&r.mode==DriftMode&&r.track>=0&&r.track<NT&&
+           tracks[r.track].offroad&&level>=1&&level<=4?level:0;
+}
 #define THEMES 16
 #define ORIGINAL_THEMES 7
 #define EXTRA_THEMES (THEMES-ORIGINAL_THEMES)
@@ -21,7 +27,7 @@ static const char *grammar[]={"CATCH","DRIVING_SKILLS","ELIMINATION","RACELINE",
 static const wchar_t *themes[THEMES]={L"Leggende viventi",L"Stelle del cinema",L"SVT",L"Concept",L"Personalizzate",L"Fuoristrada",L"Stock Car",L"Storiche",L"Americane",L"Pick-up",L"Coupé",L"Sfida globale",L"Focus vs GT",L"Rally e pick-up",L"Le dimensioni contano",L"Il mondo GT"};
 static const wchar_t *levels[]={L"Bloccata",L"Facile",L"Medio",L"Difficile",L"Super difficile"};
 static const wchar_t *dirs[]={L"Normale",L"Inverso"};
-enum { Format085=0x46430206, Format0819=0x46430207, Format0824=0x46430208, Format0826=0x46430209, Format0827=0x4643020A, Format0828=0x4643020B, Format0829=0x4643020C, Format0830=0x4643020D, SaveFormat=0x4643020E };
+enum { Format085=0x46430206, Format0819=0x46430207, Format0824=0x46430208, Format0826=0x46430209, Format0827=0x4643020A, Format0828=0x4643020B, Format0829=0x4643020C, Format0830=0x4643020D, Format0832=0x4643020E, Format0833=0x4643020F, Format0834=0x46430210, Format0835=0x46430211, Format0836=0x46430212, SaveFormat=0x46430213 };
 typedef struct {
     DWORD format;
     BYTE won[NR],emblems[NT][LegacyModes],noticesShown;
@@ -61,7 +67,40 @@ static int canConfirm(const Unlocks *u,int mode,int extra){
 enum { GT70Event=35-1, TempleEvent=63-1, VolcanoEvent=64-1 };
 /* FC63/64 keep their best race grades. Credit the actual vehicle at the time of each win. */
 static int swappedCarCard(int event){return event==TempleEvent||event==VolcanoEvent;}
-static int swappedModeCard(int event){return event==GT70Event||event==TempleEvent||event==VolcanoEvent;}
+static int mode0836(int event){
+    switch(event+1){
+        case 67:return 3; // Racing Line
+        case 68:return 4; // Standard Race
+        default:return races[event].mode;
+    }
+}
+static int mode0835(int event){
+    switch(event+1){
+        case 14:return 1; // Driving Skills
+        case 67:return 7; // Duel
+        default:return mode0836(event);
+    }
+}
+// FC40 and FC50 exchanged modes in 0.8.34, then FC04 and FC40 in 0.8.35.
+// For saves through 0.8.33, FC40 was still Standard Race.
+static int mode0833(int event){
+    switch(event+1){
+        case 4:return 8;
+        case 40:return 4;
+        case 50:return 0;
+        default:return mode0835(event);
+    }
+}
+static int mode0832(int event){
+    switch(event+1){
+        case 45:case 71:return 7;
+        case 53:return 0;
+        default:return mode0833(event);
+    }
+}
+static int swappedModeCard(int event){
+    return event==GT70Event||event==TempleEvent||event==VolcanoEvent||mode0832(event)!=races[event].mode||mode0836(event)!=races[event].mode;
+}
 static void compute(const Save *s,Unlocks *u){
     memset(u,0,sizeof *u);memset(u->theme,1,sizeof u->theme);
     /* Each event has its own best result, including repeat cars and

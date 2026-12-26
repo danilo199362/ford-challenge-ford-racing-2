@@ -32,7 +32,7 @@ try{
     [IO.File]::WriteAllText((Join-Path $tmp 'build.cmd'),$batch)
     Push-Location $tmp
     try{& '.\build.cmd';if($LASTEXITCODE){throw 'Compilazione o test del modulo falliti.'}}finally{Pop-Location}
-    $exe=Join-Path $tmp 'Installa Ford Challenge 0.8.32.exe'
+    $exe=Join-Path $tmp 'Installa Ford Challenge 0.8.40.exe'
     $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
     $installerSource=(Join-Path $src 'Installer.cs')
     $trackSource=Join-Path $src 'piste.tsv'

@@ -57,10 +57,23 @@ static int writableStore(const wchar_t *dir){
     if(h==INVALID_HANDLE_VALUE)return 0;
     CloseHandle(h);return 1;
 }
+static wchar_t directionStore40[MAX_PATH];
+static int virtualDirections40(const wchar_t *local,const wchar_t *game){
+    return _snwprintf_s(directionStore40,MAX_PATH,_TRUNCATE,
+           L"%ls\\VirtualStore%ls\\SAVEDATA\\FR2Collection311",local,game+2)>=0;
+}
 static int initCareerStorage(const wchar_t *game){
     wchar_t parent[MAX_PATH],root[MAX_PATH],path[MAX_PATH];
     if(!childPath(parent,game,L"SAVEDATA")||!childPath(gameStore,parent,L"FordChallenge02")
         ||wcslen(gameStore)>MAX_PATH-24)return 0;
+    /* Mirror the expansion's per-installation VirtualStore path, even
+       when the career itself lives under LocalAppData\FordChallenge02. */
+    directionStore40[0]=0;
+    if(inPrograms(game)&&game[1]==L':'){
+        wchar_t local[MAX_PATH];
+        DWORD n=GetEnvironmentVariableW(L"LOCALAPPDATA",local,MAX_PATH);
+        if(n&&n<MAX_PATH&&!virtualDirections40(local,game))directionStore40[0]=0;
+    }
     int alt=localPath(root,path,game)&&wcslen(path)<=MAX_PATH-24;
     localCareer=0;
     if(alt&&(inPrograms(game)||GetFileAttributesW(path)!=INVALID_FILE_ATTRIBUTES||
@@ -108,10 +121,56 @@ static unsigned driftCredit(int pilot){
     for(int t=0;t<NT;t++)if(s.earned[t]!=3)return 0;
     return 1u<<DriftMode;
 }
+/* Racing and Time Attack are available by default in the stock game.
+   A flag alone cannot establish that the driver won the Collection cup. */
+enum { Racing40=4, TimeAttack40=6, Checked40=(1<<Racing40)|(1<<TimeAttack40) };
+typedef struct {DWORD magic;BYTE masks[8][NT];} Directions40;
+C_ASSERT(sizeof(Directions40)==244);
+static int directionPath40(wchar_t *file,int pilot){
+    if(*directionStore40)
+        return _snwprintf_s(file,MAX_PATH,_TRUNCATE,L"%ls\\Directions%d.dat",directionStore40,pilot+1)>=0;
+    return _snwprintf_s(file,MAX_PATH,_TRUNCATE,L"%ls\\..\\FR2Collection311\\Directions%d.dat",*gameStore?gameStore:storeDir,pilot+1)>=0;
+}
+static int nativeSet40(const BYTE *badges,int count,int mode){
+    if(!badges||count!=16)return 0;
+    for(int t=0;t<count;t++)if(badges[t*10+mode+2]!=1)return 0;
+    return 1;
+}
+static unsigned verifiedSets40(int pilot){
+    wchar_t file[MAX_PATH];
+    if(!directionPath40(file,pilot))return 0;
+    Directions40 d={0x34314344};
+    int missing=0;
+    HANDLE f=CreateFileW(file,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
+    if(f!=INVALID_HANDLE_VALUE){
+        DWORD n=0;
+        int valid=GetFileSize(f,NULL)==sizeof d&&ReadFile(f,&d,sizeof d,&n,NULL)&&n==sizeof d&&d.magic==0x34314344;
+        CloseHandle(f);
+        if(!valid)return 0;
+        for(int i=0;i<8;i++)for(int t=0;t<NT;t++)if(d.masks[i][t]>3)return 0;
+    }else{
+        DWORD e=GetLastError();
+        if(e!=ERROR_FILE_NOT_FOUND&&e!=ERROR_PATH_NOT_FOUND)return 0;
+        missing=1;
+    }
+    unsigned earned=0;
+    for(int m=Racing40;m<=TimeAttack40;m+=2){
+        int complete=1;
+        for(int t=0;t<NT;t++)if(d.masks[m][t]!=3){complete=0;break;}
+#ifdef FC_RUNTIME
+        /* Preserve stock cups backed by a complete native set predating
+           the expansion. A single flag or a partial row is insufficient. */
+        if(missing&&baseCups[pilot][m+1]==1)
+            complete=nativeSet40((const BYTE*)U(0x79b9f4+4*pilot),U(0x79b9bc),m);
+#endif
+        if(complete)earned|=1u<<m;
+    }
+    return earned;
+}
 static unsigned readCupCredits(int pilot){
     if(pilot<0||pilot>=3)return 0;
-    unsigned mask=driftCredit(pilot);
-    for(int i=1;i<=8;i++)if(baseCups[pilot][i]==1)mask|=1u<<(i-1);
+    unsigned mask=driftCredit(pilot)|verifiedSets40(pilot);
+    for(int i=1;i<=8;i++)if(!(Checked40&(1u<<(i-1)))&&baseCups[pilot][i]==1)mask|=1u<<(i-1);
     wchar_t file[MAX_PATH];
     if(_snwprintf_s(file,MAX_PATH,_TRUNCATE,L"%ls\\..\\FR2Collection311\\Pilot%d.dat",*gameStore?gameStore:storeDir,pilot+1)<0)return mask;
     HANDLE f=CreateFileW(file,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);

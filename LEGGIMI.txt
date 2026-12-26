@@ -1,4 +1,119 @@
-﻿FORD CHALLENGE 0.8.32 PER FORD RACING 2 (PC 2004)
+﻿FORD CHALLENGE 0.8.40 PER FORD RACING 2 (PC 2004)
+
+Novità della 0.8.40
+
+A fine gara la Ford Challenge mostra un avviso con immagine e nome per
+ciascuno dei 7 scudetti di serie di Ford Racing 3, per ciascuna delle 14
+coppe Competizione Ford e per il trofeo Ford Challenge. Se ottieni più
+premi insieme, conferma con OK per passare al successivo. I messaggi sono
+disponibili nelle nove lingue del gioco. Valgono per i nuovi sblocchi.
+I requisiti e le 73 sfide rimangono invariati.
+
+Per Gara standard e Sfida a tempo, la bacheca e il riepilogo verificano
+le vittorie in Collezione Ford su tutti i 30 circuiti nei due sensi.
+Un singolo contrassegno della coppa nel profilo originale è insufficiente.
+Restano validi i progressi completi importati. Se il vecchio profilo non
+ha ancora un archivio dei versi, la mod riconosce le coppe originali con
+tutti i 16 emblemi del gioco base. L'espansione continua a registrare
+le vittorie. Le gare della Ford Challenge non completano la Collezione.
+
+Puoi aggiornare la 0.8.39 a gioco chiuso nella stessa cartella, senza
+ricreare il pilota. Conserva la patch base e l'espansione installate.
+
+Novità della 0.8.39
+
+Quando ottieni una difficoltà superiore per un veicolo della Ford Challenge,
+il gioco mostra di nuovo la schermata con la foto, il nome e le difficoltà
+disponibili. Vale per le auto di Ford Racing 2 e per quelle importate.
+
+Dopo una vittoria a Medio vedrai FACILE / MEDIO.
+Passando da Facile o Medio a Difficile vedrai FACILE / MEDIO / DIFFICILE.
+Se hai già ottenuto quel livello per la stessa auto in un'altra sfida,
+il messaggio non si ripete. Super difficile è un premio della carriera.
+
+Aggiorna a gioco chiuso nella stessa cartella. I progressi restano validi.
+Le vittorie già registrate non producono messaggi retroattivi.
+
+Ford Challenge 0.8.38
+
+FC69   1973 Escort RS2000     White Sands inverso     Drift
+
+A gioco chiuso installa prima l'espansione 3.1.98 e poi Ford Challenge
+0.8.40 nella stessa cartella. I limiti sono gestiti dall'espansione.
+Puoi riprovare la sfida con il profilo attuale senza azzerare nulla.
+
+Facile              5.000 punti    2:30
+Medio               7.500 punti    2:30
+Difficile           9.900 punti    2:30
+Super difficile     9.900 punti    2:30
+
+Taglia il traguardo dopo aver raggiunto i punti, prima dello scadere.
+I punti oltre l'obiettivo restano validi. Le altre 72 sfide sono invariate.
+
+Ford Challenge 0.8.37
+
+FC67   1999 Focus Rally Car     Logging Company normale    Duello
+FC68   1985 RS200               Oil Refinery inverso       Inseguimento
+
+La Focus affronta tre avversari in tre giri. La RS200 ne affronta
+quattro in Inseguimento. Le altre 71 sfide restano invariate, compresa
+la gara a Eliminazione della Focus a The Fishing Town.
+Puoi proseguire con lo stesso profilo. Le vittorie e i premi già ottenuti
+restano validi. I nuovi premi dipendono dalla difficoltà a cui vinci.
+
+Ford Challenge 0.8.36
+
+FC14   '48 F1                   Vecchia Ferrovia normale   Inseguimento
+FC67   1999 Focus Rally Car     Logging Company normale    Traiettoria
+
+Con la F1 affronti quattro avversari in Inseguimento. Con la Focus
+segui la traiettoria per un giro in solitaria entro il tempo limite.
+Le altre 71 sfide e i livelli di difficoltà dei bot restano invariati.
+Puoi continuare con lo stesso profilo. Le vittorie e i premi precedenti
+restano validi. Una nuova vittoria vale per la modalità attuale alla
+difficoltà effettivamente vinta.
+
+Ford Challenge 0.8.35
+
+FC04   '46 Convertible   Route 50 normale        Inseguimento
+FC40   SVT Lightning     Ovale 1 FR3 inverso     Turbo
+
+La Convertible affronta quattro avversari in Inseguimento. La SVT
+Lightning corre tre giri in Turbo con sette avversari.
+Le altre 71 sfide e i livelli di difficoltà dei bot restano invariati.
+Puoi proseguire con lo stesso profilo. Le vittorie e i premi precedenti
+restano validi. Una nuova vittoria vale per la modalità attuale alla
+difficoltà effettivamente vinta.
+
+Ford Challenge 0.8.34
+
+FC40   SVT Lightning             Ovale 1 FR3 inverso   Inseguimento
+FC50   1992 Escort RS Cosworth   Harbour Side normale  Gara standard
+
+La SVT Lightning affronta quattro avversari. La Escort percorre tre
+giri con cinque avversari a Facile e Medio, sette a Difficile.
+Le altre 71 sfide restano invariate. Puoi proseguire senza azzerare
+il profilo. Le vittorie e i premi già ottenuti restano validi.
+Una nuova vittoria assegna il premio della modalità attuale
+alla difficoltà effettivamente vinta.
+
+Ford Challenge 0.8.33
+
+Inseguimento passa a quattro avversari. Duello passa a tre avversari
+e tre giri. Queste regole valgono a tutte le difficoltà della carriera.
+
+FC45   F-150 FX4            Voodoo Village normale     Staffetta
+FC53   Mustang Mach III     The Railroad inverso       Duello
+FC71   EX Concept           Colonial Grounds normale   Eliminazione
+
+Staffetta prevede quattro giri e tre avversari. In Eliminazione corrono
+sei auto per tre giri a Facile e Medio, otto per quattro giri a Difficile.
+
+Puoi continuare con lo stesso profilo. Le vittorie e i premi precedenti
+restano validi. Per ottenere il credito nella nuova modalità, vinci
+di nuovo la sfida interessata. Prima del primo salvataggio, conserva
+una copia dei file Pilota*.dat di FordChallenge02 se intendi tornare
+a una versione precedente.
 
 Lingue dei testi in gioco
 
@@ -6,23 +121,23 @@ Il gioco usa la lingua già selezionata in Ford Racing 2. Sono disponibili
 inglese (britannico e americano), tedesco, francese, italiano, spagnolo,
 portoghese, ceco, polacco e russo. Le due varianti inglesi condividono
 i testi aggiunti. I nomi propri dei modelli e dei circuiti importati restano
-quelli del catalogo. Non cambiano voci, regole di gara e salvataggi.
+quelli del catalogo. Le voci restano quelle del gioco.
 
-Per il supporto completo installa, a gioco chiuso, la patch 25.97 della tua
-edizione e l'espansione 3.1.95. Se usi Ford Challenge aggiorna poi alla
-0.8.32. La patch base funziona anche da sola. Per ceco, polacco e russo
+Per il supporto completo installa, a gioco chiuso, la patch 26.02 della tua
+edizione e l'espansione 3.1.98. Se usi Ford Challenge aggiorna poi alla
+0.8.40. La patch base funziona anche da sola. Per ceco, polacco e russo
 servono i file originali del gioco in LANGUAGE e la coppia fontdata e
 fontbase in FONTS con estensione cz, po o ru. Se manca un file di questi
 tre pacchetti viene usato l'inglese. Nessuna modifica al registro.
 
 Installazione e aggiornamento
-Servono la patch 25.97 pubblica o privata e l'espansione 3.1.95 o
-versioni successive compatibili. Se hai già la 3.1.95, lasciala installata.
-Su una copia pulita puoi installare direttamente la patch 25.97, poi
-l'espansione 3.1.95 e infine Ford Challenge 0.8.32.
-Chiudi il gioco, apri Installa Ford Challenge 0.8.32.exe, scegli la cartella
+Servono la patch 25.97 pubblica o privata e l'espansione 3.1.98 o
+versioni successive compatibili. Se hai già la 3.1.98, lasciala installata.
+Su una copia pulita puoi installare direttamente la patch 26.02, poi
+l'espansione 3.1.98 e infine Ford Challenge 0.8.40.
+Chiudi il gioco, apri Installa Ford Challenge 0.8.40.exe, scegli la cartella
 con fr2.exe e premi Install / Update. Puoi aggiornare dalla 0.8.21
-alla 0.8.31, inclusa la 0.8.21 R2, senza disinstallare la mod.
+alla 0.8.36, inclusa la 0.8.21 R2, senza disinstallare la mod.
 Per importare i premi serve la cartella
 di Ford Racing 3. Se richiesto, indica quella che contiene fr3.exe.
 L'installer converte le immagini sul PC. Avvia il gioco dal solito

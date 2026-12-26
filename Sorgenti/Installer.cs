@@ -8,8 +8,8 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Collections.Generic;
 
-[assembly: AssemblyVersion("0.8.32.0")]
-[assembly: AssemblyFileVersion("0.8.32.0")]
+[assembly: AssemblyVersion("0.8.40.0")]
+[assembly: AssemblyFileVersion("0.8.40.0")]
 
 internal sealed partial class Installer : Form {
     // Collection 3.1.3 reserves the old filename for releases which own its menus.
@@ -203,11 +203,19 @@ internal sealed partial class Installer : Form {
             if(!migrate&&action=="--install"&&installed=="A00249D57A93BD36DE717BB692006169D02FEE7FBF4F227728A28A192DC751B4")update=true; // 0.8.29
             if(!migrate&&action=="--install"&&installed=="E8AB7F547C40F4D4AB66F5E0BA0F908EF0AFE1FBA0BBF091FAB58D1B342B8CA8")update=true; // 0.8.30
             if(!migrate&&action=="--install"&&installed=="1AA146B2ACB56E2665E235EB08A0813BCF17D03229F1118947062E8C78C5F32C")update=true; // 0.8.31
+            if(!migrate&&action=="--install"&&installed=="F7D18A4D34EF89D5FAD1658CE6BA84011C45A9C813DE78C8E3834494CEB12CA1")update=true; // 0.8.32
+            if(!migrate&&action=="--install"&&installed=="36640186EF7611ABA09310B3791C1B263833B31A7695708B4A502C683F76C8A0")update=true; // 0.8.33
+            if(!migrate&&action=="--install"&&installed=="6B9397958C1B7BD242B1A9A40CBBF0FDD4E891DC9ED45FD1952725B2300FADC3")update=true; // 0.8.34
+            if(!migrate&&action=="--install"&&installed=="80ACF80590911BA99BCDEB009CDCB6E9EFB9FFD872769EFF6C95DDD6FFEF5112")update=true; // 0.8.35
+            if(!migrate&&action=="--install"&&installed=="EF1F55AA641A82D3B4B89CE003FCC493CC6D16629979879CE45A9C4665FA7646")update=true; // 0.8.36
+            if(!migrate&&action=="--install"&&installed=="B5045D425F99D21C2E43A00D9F1CA44E6961DBA6AD951A97F5E05A62502B33A4")update=true; // 0.8.37
+            if(!migrate&&action=="--install"&&installed=="F680373A384CCE7EB28A13473F70206FA98A6ADDA651EF01285B375ACEBC0891")update=true; // 0.8.38
+            if(!migrate&&action=="--install"&&installed=="07C9BA98E86AFC7C9E2A8FD85602C06A70B66A99208E968D7BDED77FDC03D795")update=true; // 0.8.39
             if((migrate||installed!=expected)&&!update)throw new IOException("Another module occupies "+Module+". Use its own installer to remove it first.");
             if(action=="--remove"){ClearAliases(dir);File.Delete(target);return "Ford Challenge removed. Career progress has been kept.";}
             update=true; // Repair missing local resources on reinstall.
         }
-        if(action=="--remove"){ClearAliases(dir);return "Ford Challenge 0.8.32 is not installed.";}
+        if(action=="--remove"){ClearAliases(dir);return "Ford Challenge 0.8.40 is not installed.";}
         string journal=Path.Combine(dir,Journal);byte[] oldJournal=File.Exists(journal)?File.ReadAllBytes(journal):null;
         var created=new List<string>();
         var retired=new Dictionary<string,byte[]>();
@@ -226,9 +234,9 @@ internal sealed partial class Installer : Form {
                 if(oldJournal!=null)File.WriteAllBytes(journal,oldJournal);else if(File.Exists(journal))File.Delete(journal);
                 throw;
             }
-            if(update)return "Updated to Ford Challenge 0.8.32. Career progress has been kept.";
+            if(update)return "Updated to Ford Challenge 0.8.40. Career progress has been kept.";
         }finally{if(File.Exists(tmp))File.Delete(tmp);}
-        return "Ford Challenge 0.8.32 installed. Start fr2.exe, select your driver and open Ford Challenge.";
+        return "Ford Challenge 0.8.40 installed. Start fr2.exe, select your driver and open Ford Challenge.";
     }
     TextBox folder=new TextBox();
     void ApplyAction(string action){
@@ -238,11 +246,11 @@ internal sealed partial class Installer : Form {
         finally{Enabled=true;UseWaitCursor=false;}
     }
     Installer(){
-        Text="Ford Racing 2 - Ford Challenge 0.8.32";Font=new Font("Segoe UI",10);ClientSize=new Size(604,275);
+        Text="Ford Racing 2 - Ford Challenge 0.8.40";Font=new Font("Segoe UI",10);ClientSize=new Size(604,275);
         FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
-        var title=new Label{Text="FORD RACING 2    /    FORD CHALLENGE 0.8.32",Font=new Font(Font.FontFamily,15,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(22,51,86),TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(16,0,0,0)};
+        var title=new Label{Text="FORD RACING 2    /    FORD CHALLENGE 0.8.40",Font=new Font(Font.FontFamily,15,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(22,51,86),TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(16,0,0,0)};
         title.SetBounds(0,0,604,58);
-        var hint=new Label{Text="Ford Racing 2 (PC 2004). Requires Patch 25.96+ and Expansion 3.1.87+.\nUpdate directly and keep your progress. Ford Racing 3 is required to import awards."};
+        var hint=new Label{Text="Ford Racing 2 (PC 2004). Patch 25.96+. Use Expansion 3.1.98+ for off-road Drift.\nUpdate directly and keep your progress. Ford Racing 3 is required to import awards."};
         hint.SetBounds(20,73,570,48);hint.MaximumSize=new Size(570,0);hint.AutoSize=true;
         string here=AppDomain.CurrentDomain.BaseDirectory;
         string defaultPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),@"Empire Interactive\Ford Racing 2");

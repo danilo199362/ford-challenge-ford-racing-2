@@ -60,7 +60,7 @@ internal sealed partial class Installer {
     const string Collection=@"plugins\FR2Collection311.asi", Directions=@"plugins\FR2Directions314.asi";
     const string Manifest=@"FR2-Backup-Expansion\manifest.txt";
     const string PatchHelp="Install Patch 25.96 or later (Public or Private).";
-    const string ExpansionHelp="Install Expansion 3.1.87 or later. You can install 3.1.92 directly.";
+    const string ExpansionHelp="Install Expansion 3.1.87 or later. Use 3.1.98 or later for off-road Drift.";
 
     static byte[] Component(string root,string relative,string help,params string[] exports){
         string path=Path.Combine(root,relative);

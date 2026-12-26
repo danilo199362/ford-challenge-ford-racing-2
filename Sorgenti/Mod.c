@@ -5,7 +5,7 @@
 #define HOOK_COUNT (sizeof hooks / sizeof hooks[0])
 #define U(a) (*(DWORD*)(a))
 
-static DWORD expPage,expFocus,expGroup;
+static DWORD expPage,expFocus,expGroup,expCup40;
 typedef int (__cdecl *EventFn)(int,void *);
 static EventFn expansion;
 
@@ -20,7 +20,63 @@ static const BYTE (*const baseCups)[9]=(const BYTE (*)[9])0x79ba14;
 #include "MenuProfilo.h"
 #include "Riepilogo.h"
 #include "Collezione.h"
+/* The second Collection page uses IDs 1..4. Chain it and all other
+   modes to the expansion. Both native tint checks use the same credits
+   as the summary, including fully imported legacy profiles. */
+static int cup40(int id){
+    return hasPilot&&usable&&!!(unlock.cupCredits&(1u<<(id-1)));
+}
+__declspec(naked) static void cupHook40(void){
+    __asm {cmp eax,5}
+    __asm {je checkedCup}
+    __asm {cmp eax,7}
+    __asm {jne ordinary}
+    __asm {checkedCup: pushad}
+    __asm {push eax}
+    __asm {call cup40}
+    __asm {add esp,4}
+    __asm {mov [esp+28],eax}
+    __asm {popad}
+    __asm {ret}
+    __asm {ordinary: jmp dword ptr [expCup40]}
+}
+/* The expansion writes the last direction BEFORE the native reward check.
+   Compare against the pre-race state, so an old flag cannot swallow the
+   real first award. Eligibility still belongs to Directions314. */
+static int beforePilot40=-1;
+static unsigned beforeCups40;
+static int previousCup40(int id){
+    int pilot=(int)U(0x77c960);
+    if(pilot<0||pilot>=3||id<1||id>8)return 0;
+    if(!armed&&pilot==beforePilot40&&(id==5||id==7))
+        return !!(beforeCups40&(1u<<(id-1)));
+    return baseCups[pilot][id];
+}
+__declspec(naked) static void beforeHook40(void){
+    __asm {cmp eax,5}
+    __asm {je checkedCup}
+    __asm {cmp eax,7}
+    __asm {jne ordinary}
+    __asm {checkedCup: pushad}
+    __asm {push eax}
+    __asm {call previousCup40}
+    __asm {add esp,4}
+    __asm {mov [esp+28],eax}
+    __asm {popad}
+    __asm {ret}
+    __asm {ordinary: push 4e0310h}
+    __asm {ret}
+}
 static int __cdecl fcEvent(int action,void *arg){
+    if(action==30){
+        beforePilot40=-1;
+        if(!armed&&usable&&slot>=0&&slot<3&&U(0x77c960)==slot){
+            beforePilot40=slot;
+            beforeCups40=verifiedSets40(slot)|legacyCredits(&progress);
+            if(unlock.challengeTrophy&&(progress.noticesShown&FinalAward)&&originalComplete(slot))
+                beforeCups40|=Checked40;
+        }
+    }
     if(action==321&&armed&&eventId>=0&&selectedRace.mode==DriftMode)return 0;
     int menu=action==0||action==7||(action>=1&&action<=3);
     if((action==1||action==2)&&mpPage==1&&(!currentPilot()||!(action==1?unlock.complete:unlock.allRewards))){
@@ -49,6 +105,13 @@ static int __cdecl fcEvent(int action,void *arg){
         DWORD ctx=U(0x52c5d0);Race r=selectedRace;
         int idx=courseIndex(r);int routeOK=idx?U(addon+0x900c)==(DWORD)(addon+0x8900+64*(idx-1)):!U(addon+0x900c)&&!_stricmp((const char*)(ctx+8),tracks[r.track].donor);
         verified=routeOK&&U(ctx)==(DWORD)engineMode(r)&&activeExtra()==extraMode(r)&&U(addon+0x9034)==(DWORD)backingExtra(r)&&(r.mode!=DriftMode||U(addon+0x9e04)==1)&&!!U(addon+0x1e00)==reverseLine(r)&&playerNode&&playerNode==U(ctx+0xc28)&&U(ctx+0x48)==(DWORD)r.laps&&U(ctx+0x58)==(DWORD)(secondCar<0?1:2);
+        int grade=driftGrade38(eventId,r,raceLevel);
+        if(verified&&grade){
+            int goal=expansion(326,(void*)grade);
+            char detail[128];
+            sprintf_s(detail,sizeof detail,"FC%02d Drift offroad level=%d confirmed target=%d",eventId+1,grade,goal);
+            logLine(detail);
+        }
         char line[180];sprintf_s(line,sizeof line,"Grid %s %s mode=%lu seats=%lu laps=%lu route=%d direction=%lu: %s",cars[r.car].id,tracks[r.track].id,U(ctx),U(ctx+0x58),U(ctx+0x48),idx,U(addon+0x1e00),verified?"verified":"unexpected");logLine(line);
     }
     return result;
@@ -76,6 +139,9 @@ static int connectExpansion(void){
    single-player menu. A pending reward also survives quitting after the race. */
 static void showCareerAward(int page){
     if(!hasPilot||!usable||U(0x52c838)!=4)return;
+    if(armed&&claimed&&slot==raceSlot&&prizes40.count&&
+       prizes40.entries[prizes40.count-1].type==Trophy40&&!(progress.noticesShown&ChallengeAward)&&
+       (prizes40.next<prizes40.count||U(0x79b990)<U(0x79b824)))return;
     if(page!=19&&page!=20&&page!=2&&page!=3&&page!=14&&page!=45)return;
     int award=nextNotice(&progress,&unlock);
     int expert=unlock.expert&&slot>=0&&slot<3&&pendingExpert[slot];
@@ -194,6 +260,11 @@ static void bindRewards(void){
     if(levelBeforeWin<0||!claimed||slot!=raceSlot||!playerNode||eventId<0||eventId>=NR)return;
     DWORD count=U(0x79b820);
     if(count>NoticeLimit)return;
+    if(upgradePage39.kind){
+        if(addUpgrade39((RewardPage*)0x79b828,&U(0x79b820),&U(0x79b824),&upgradePage39))
+            logLine("Added missing vehicle grade page");
+        upgradePage39.kind=0;
+    }
     static TrackNotice trackNotice;
     Race event=races[eventId];
     int trackPage=bindTrackNotice(&trackNotice,(RewardPage*)0x79b828,&U(0x79b820),
@@ -215,9 +286,7 @@ static void bindRewards(void){
         if(U(entry+24)!=1)continue;
         if(kind==1){
             /* The player can finish Relay in a different car. */
-            U(entry+8)=(DWORD)vehiclePrize(reward.car,(const char*)(car+0x3c));
-            U(entry+16)=U(car+0x38);
-            U(entry+28)=*(BYTE*)car;
+            carArt39((RewardPage*)entry,reward.car,(const char*)(car+0x3c),U(car+0x38),*(BYTE*)car);
         }
         if(kind==7&&extraRewardName)
             U(entry+8)=(DWORD)extraRewardIcon(reward.mode);
@@ -243,6 +312,30 @@ static void bindRewards(void){
         logLine(line);
     }
     opened.count=0;
+}
+/* FR2 can bypass its whole reward list on a replay. At the first
+   page check, consume only a saved, still-pending career upgrade. */
+static void checkUpgrade39(void){
+    if(!armed||!claimed||slot!=raceSlot||eventId<0||eventId>=NR)return;
+    if(upgradePage39.kind&&
+       startUpgrade39((RewardPage*)0x79b828,&U(0x79b820),&U(0x79b824),&U(0x79b990),&upgradePage39))
+        logLine("Restored vehicle grade page after skipped reward list");
+    upgradePage39.kind=0;
+    int n=append40(&prizes40,(RewardPage*)0x79b828,&U(0x79b820),&U(0x79b824),&U(0x79b990));
+    for(int i=prizes40.next-n;i<prizes40.next;i++){
+        char info[96];
+        sprintf_s(info,sizeof info,"FC%02d pilot=%d new prize %s",eventId+1,slot+1,prizes40.entries[i].picture);
+        logLine(info);
+    }
+}
+__declspec(naked) static void checkUpgradeHook39(void){
+    __asm {pushfd}
+    __asm {pushad}
+    __asm {call checkUpgrade39}
+    __asm {popad}
+    __asm {popfd}
+    __asm {push 4df7f0h}
+    __asm {ret}
 }
 static const DWORD nativeRewardList=0x4df000;
 __declspec(naked) static void rewardListHook(void){
@@ -316,7 +409,14 @@ __declspec(naked) static void rewardNextHook(void){
     __asm {native: push 4e0180h}
     __asm {ret}
 }
-static const wchar_t *__cdecl tokenHeading(void){return fcText(L"HAI SBLOCCATO UN NUOVO GETTONE");}
+static const wchar_t *__cdecl tokenHeading(const RewardPage *page){
+    int type=page->value[0];
+    if(type==Trophy40&&slot==raceSlot&&usable&&unlock.challengeTrophy&&!(progress.noticesShown&ChallengeAward)){
+        progress.noticesShown|=ChallengeAward;
+        dirty=1;saveNow();
+    }
+    return heading40(type);
+}
 __declspec(naked) static void rewardHeadingHook(void){
     __asm {push edx}
     __asm {mov edx,[ebp-14h]}
@@ -325,7 +425,9 @@ __declspec(naked) static void rewardHeadingHook(void){
     __asm {cmp dword ptr [edx+20],TokenTag}
     __asm {jne ordinary}
     __asm {push ecx}
+    __asm {push edx}
     __asm {call tokenHeading}
+    __asm {add esp,4}
     __asm {pop ecx}
     __asm {pop edx}
     __asm {ret}
@@ -430,6 +532,8 @@ static const Hook hooks[]={
     {0x4e1165,0x46cdd0,recordCandidateHook},{0x4e1277,0x4e0d90,recordInsertHook},
     {0x485a93,0x4dfec0,summaryCarTotal},{0x485a9b,0x4dfef0,summaryModeTotal},{0x485aa3,0x4dfee0,summaryTrackTotal},
     {0x485ab8,0x4724a0,summaryCars},{0x485ac5,0x4724a0,summaryModes},{0x485ad2,0x4724a0,summaryTracks},
+    {0x4df4be,0x4e0310,beforeHook40},
+    {0x488544,0x4e0310,cupHook40},{0x488c0f,0x4e0310,cupHook40},
     {0x488740,0x4e02d0,primaryTrophyHook},{0x488c66,0x4e02d0,primaryTrophyHook},
     {0x4df54e,0x4e02d0,skipStockTrophy},{0x4df695,0x4e02d0,skipStockTrophy},{0x4df72d,0x4e02d0,skipStockTrophy},
     {0x485aab,0x4dff00,summaryTrophyTotal},{0x485ada,0x473010,summaryTrophiesHook},{0x485b20,0x473040,trophyPercentHook},
@@ -463,6 +567,7 @@ static const Hook hooks[]={
     {0x4b13ec,0x470f70,difficultyHook},{0x4b15e6,0x470f70,difficultyHook},
     {0x4b1932,0x470f70,difficultyHook},{0x4b1b6e,0x470f70,difficultyHook},
     {0x483461,0x470f70,difficultyHook},{0x4842a1,0x470f70,rewardDifficultyHook},
+    {0x46c259,0x4df7f0,checkUpgradeHook39},{0x4841cb,0x4df7f0,checkUpgradeHook39},
     {0x46c239,0x4df000,rewardListHook},{0x4df1a7,0x4e0160,rewardModeHook},
     {0x4df916,0x4dffd0,trackAcknowledgeHook},
     {0x4df906,0x4dff30,rewardModeWriteHook},{0x4848aa,0x401900,rewardGradeHook},
@@ -470,7 +575,7 @@ static const Hook hooks[]={
     {0x48479f,0x48bed0,challengeSubtitleHook},{0x4df8f6,0x4dff10,challengeAcknowledgeHook},
     {0x48462d,0x4b4620,rewardHeadingHook},
     {0x484748,0x4b4620,rewardNameHook},{0x4df8e6,0x4dff70,rewardWriteHook},
-    {0x4df08f,0x470f70,difficultyHook},{0x4dff7f,0x470f70,difficultyHook},
+    {0x4df08f,0x470f70,rewardDifficultyHook},{0x4dff7f,0x470f70,difficultyHook},
     {0x46d90d,0x470520,resetHook},{0x47d869,0x470520,resetHook},
     {0x4af5b2,0x46cf60,resultHook},{0x4afed0,0x46cf60,resultHook},{0x4b0820,0x46cf60,resultHook},{0x4b0cd0,0x46cf60,resultHook},
     {0x4b1395,0x46cf60,resultHook},{0x4b18e2,0x46cf60,resultHook},{0x4b1f70,0x46cf60,resultHook},{0x4b24f7,0x46cf60,resultHook}
@@ -491,6 +596,7 @@ static HMODULE startCollection(const wchar_t *dir){
 }
 static int acceptTarget(HMODULE h,DWORD at,DWORD actual,DWORD original){
     DWORD *chain=at==0x46c4ba?&expPage:at==0x487ddc?&expGroup:at==0x487ec2?&expFocus:
+        (at==0x488544||at==0x488c0f)?&expCup40:
         (at==0x46d90d||at==0x47d869)?&expReset:NULL;
     if(!chain)return actual==original;
     MEMORY_BASIC_INFORMATION mem;
@@ -523,7 +629,7 @@ __declspec(dllexport) void __cdecl InitializeASI(void){
         if(!VirtualProtect((void*)pg,4096,PAGE_EXECUTE_READWRITE,&old[count])){ready=0;break;}pages[count++]=pg;
     }
     if(ready){for(int i=0;i<HOOK_COUNT;i++)U(hooks[i].site+1)=(DWORD)hooks[i].fn-hookBase(&hooks[i]);
-        FlushInstructionCache(GetCurrentProcess(),NULL,0);logLine("Ford Challenge 0.8.32 loaded");}
+        FlushInstructionCache(GetCurrentProcess(),NULL,0);logLine("Ford Challenge 0.8.40 loaded");}
     for(DWORD j=0;j<count;j++)VirtualProtect((void*)pages[j],4096,old[j],&tmp);
 }
 

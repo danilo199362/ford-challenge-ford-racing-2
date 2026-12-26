@@ -243,7 +243,7 @@ static int mode0824(int e){
         case 25:return 10;
         case 36:return 7;
         case 69:return 8;
-        default:return races[e].mode;
+        default:return mode0832(e);
     }
 }
 static int car0829(int event){
@@ -251,12 +251,46 @@ static int car0829(int event){
     if(event==VolcanoEvent)return races[TempleEvent].car;
     return races[event].car;
 }
+static int upgrade0837(Save *save){
+    /* 0.8.36 recorded FC67 mode grades separately. Its best event grade
+       may come from Duel before 0.8.36 or from Racing Line. Keep both
+       actual rewards, and snapshot the FC68 Standard Race win only. */
+    int old=mode0836(68-1);
+    save->previousModeRewards[old]=max(save->previousModeRewards[old],save->won[68-1]);
+    save->format=SaveFormat;
+    return validSave(save);
+}
+static int upgrade0836(Save *save){
+    // Keep only rewards actually earned before the FC14 and FC67 changes.
+    for(int e=0;e<NR;e++){
+        int old=mode0835(e);
+        if(old!=mode0836(e)||old!=races[e].mode)
+            save->previousModeRewards[old]=max(save->previousModeRewards[old],save->won[e]);
+    }
+    save->format=SaveFormat;
+    return validSave(save);
+}
+static int upgrade0835(Save *save){
+    /* 0.8.34 already stores FC40's Chase reward separately. Its best
+       event grade may still be a Standard Race result from 0.8.33.
+       Only FC04 needs a snapshot of the old Turbo reward. */
+    save->previousModeRewards[8]=max(save->previousModeRewards[8],save->won[4-1]);
+    return upgrade0836(save);
+}
+static int upgrade0834(Save *save,int from0833){
+    for(int e=0;e<NR;e++){
+        int old=from0833?mode0833(e):mode0832(e);
+        if(old!=mode0836(e)||old!=races[e].mode)
+            save->previousModeRewards[old]=max(save->previousModeRewards[old],save->won[e]);
+    }
+    save->format=SaveFormat;
+    return validSave(save);
+}
 static int upgrade0831(Save *save){
     /* FC63 used Racing Line through 0.8.30. Keep its old award once.
        A replay earns Standard Race at the actual replay grade only. */
     save->previousModeRewards[3]=max(save->previousModeRewards[3],save->won[TempleEvent]);
-    save->format=SaveFormat;
-    return validSave(save);
+    return upgrade0834(save,0);
 }
 static int upgrade0830(Save *save){
     for(int e=0;e<NR;e++)if(swappedCarCard(e)){
@@ -325,6 +359,11 @@ static int readCareer(HANDLE file,Save *save){
         if(save->format==Format0828)return upgrade0829(save);
         if(save->format==Format0829)return upgrade0830(save);
         if(save->format==Format0830)return upgrade0831(save);
+        if(save->format==Format0832)return upgrade0834(save,0);
+        if(save->format==Format0833)return upgrade0834(save,1);
+        if(save->format==Format0834)return upgrade0835(save);
+        if(save->format==Format0835)return upgrade0836(save);
+        if(save->format==Format0836)return upgrade0837(save);
         return validSave(save);
     }
     if(size==sizeof(Save079)){

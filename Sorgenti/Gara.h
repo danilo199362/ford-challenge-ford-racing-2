@@ -1,17 +1,21 @@
 ﻿#include "Avvisi.h"
 static NewChallenges opened;
 static NewAwards earnedNow;
+static Notices40 prizes40;
 static Race selectedRace;
 static int eventId=-1,secondCar=-1,raceLevel=1,raceSlot=-1,armed,verified,claimed,configured;
 static int levelBeforeWin=-1,modeBeforeWin=-1;
 static RaceReward reward;
 static const wchar_t *importedRewardName,*extraRewardName;
 static wchar_t rewardGrades[64];
+static RewardPage upgradePage39;
 static void clearReward(void){
+    memset(&upgradePage39,0,sizeof upgradePage39);
     levelBeforeWin=modeBeforeWin=-1;
     importedRewardName=extraRewardName=NULL;
     rewardGrades[0]=0;
     opened.count=0;
+    prizes40.count=prizes40.next=0;
     memset(&earnedNow,0,sizeof earnedNow);
 }
 static void snapshotReward(int event){
@@ -70,7 +74,7 @@ static int stage(Race r,int idx,int second,int difficulty){
     if(second>=0||!raceCard(script,idx,difficulty))return 0;
     char path[64];sprintf_s(path,sizeof path,"DATA\\ASCII\\GAMEPLAY\\%s.DAT",script);
     if(GetFileAttributesA(path)==INVALID_FILE_ATTRIBUTES){
-        status(fcText(L"Scheda gara assente. Reinstalla Ford Challenge 0.8.32."));return 0;
+        status(fcText(L"Scheda gara assente. Reinstalla Ford Challenge 0.8.40."));return 0;
     }
     selectedRace=r;eventId=idx;secondCar=second;raceLevel=difficulty;raceSlot=slot;
     clearReward();armed=1;claimed=verified=0;
@@ -263,12 +267,20 @@ static void victory(int won){
     if(selectedRace.mode==DriftMode&&(!expansion(71,NULL)||expansion(315,NULL)<=0))return;
     int alreadyExpert=unlock.expert,oldRank=careerRank(&unlock);
     int oldBest=eventId>=0&&eventId<NR?progress.won[eventId]:0;
+    Awards previousAwards=unlock.awards;
+    int hadTrophy=unlock.challengeTrophy;
     snapshotReward(eventId);
     claimed=1;prize(&progress,eventId,selectedRace,raceLevel);refreshCareer();dirty=1;
     status(fcText(L"Vittoria! Auto, modalità e verso ottenuti nella Collezione."));
     int saved=saveNow();
     if(saved){
+        if(eventId>=0&&eventId<NR&&playerNode&&upgradedCar39(reward,unlock.car[reward.car])){
+            DWORD car=nodeData(playerNode);
+            upgradePage39.kind=1;upgradePage39.items=1;
+            carArt39(&upgradePage39,reward.car,(const char*)(car+0x3c),U(car+0x38),*(BYTE*)car);
+        }
         findOpened(&opened,&unlock);
+        detect40(&prizes40,&previousAwards,hadTrophy,&unlock);
         findAwards(&earnedNow,oldRank,oldBest,eventId,&progress,&unlock);
         if(!alreadyExpert&&unlock.expert)pendingExpert[slot]=1;
     }

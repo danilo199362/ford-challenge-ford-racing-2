@@ -164,6 +164,92 @@ static void profileTests(void){
         assert(selectSlot(1,0));
     }
     puts("FC63: 16 prior Racing Line and new Standard Race grades, save/reload OK.");
+    const int changed33[]={45-1,53-1,71-1},old33[]={7,0,7},new33[]={10,7,2};
+    for(int i=0;i<3;i++)for(int prior=0;prior<=3;prior++)for(int replay=0;replay<=3;replay++){
+        int e=changed33[i],old=old33[i],now=new33[i];
+        Save v32={Format0832};v32.won[e]=prior;
+        fixture=_wfopen(file,L"wb");assert(fixture);
+        assert(fwrite(&v32,sizeof v32,1,fixture)==1&&fclose(fixture)==0);
+        assert(selectSlot(2,0)&&progress.format==SaveFormat);
+        assert(unlock.mode[old]==prior&&!unlock.mode[now]&&unlock.credits==prior);
+        if(replay)prize(&progress,e,races[e],replay);
+        dirty=1;
+        assert(saveNow()&&selectSlot(1,0)&&selectSlot(2,0));
+        assert(unlock.mode[old]==prior&&unlock.mode[now]==replay);
+        assert(progress.won[e]==max(prior,replay)&&unlock.credits==max(prior,replay));
+        assert(unlock.car[races[e].car]==max(prior,replay)&&unlock.layout[races[e].track][races[e].rev]==max(prior,replay));
+        assert(selectSlot(1,0));
+    }
+    puts("FC45/53/71: 48 previous grades, replays, independent mode rewards and reload OK");
+    for(int a=0;a<=3;a++)for(int b=0;b<=3;b++)for(int replay=0;replay<=3;replay++){
+        Save v33={Format0833};v33.won[40-1]=a;v33.won[50-1]=b;
+        fixture=_wfopen(file,L"wb");assert(fixture);
+        assert(fwrite(&v33,sizeof v33,1,fixture)==1&&fclose(fixture)==0);
+        assert(selectSlot(2,0)&&progress.format==SaveFormat);
+        assert(unlock.mode[4]==a&&unlock.mode[0]==b&&unlock.credits==a+b);
+        if(replay)prize(&progress,40-1,races[40-1],replay);
+        dirty=1;
+        assert(saveNow()&&selectSlot(1,0)&&selectSlot(2,0));
+        assert(unlock.mode[4]==a&&unlock.mode[0]==b&&unlock.mode[8]==replay);
+        assert(progress.won[40-1]==max(a,replay)&&progress.won[50-1]==b);
+        if(replay)prize(&progress,50-1,races[50-1],replay);
+        dirty=1;
+        assert(saveNow()&&selectSlot(1,0)&&selectSlot(2,0));
+        assert(unlock.mode[4]==max(a,replay)&&unlock.mode[0]==b&&unlock.mode[8]==replay);
+        assert(unlock.credits==max(a,replay)+max(b,replay));
+        assert(selectSlot(1,0));
+    }
+    puts("FC40/50: 64 grade combinations, both replays, independent awards and reload OK");
+    for(int turbo=0;turbo<=3;turbo++)for(int chase=0;chase<=3;chase++)for(int replay=0;replay<=3;replay++){
+        Save v34={Format0834};
+        v34.won[4-1]=turbo;
+        v34.won[40-1]=3; // Standard on Hard before 0.8.34, then Chase at its own grade.
+        v34.previousModeRewards[4]=3;
+        v34.previousModeRewards[0]=chase;
+        fixture=_wfopen(file,L"wb");assert(fixture);
+        assert(fwrite(&v34,sizeof v34,1,fixture)==1&&fclose(fixture)==0);
+        assert(selectSlot(2,0)&&progress.format==SaveFormat);
+        assert(unlock.mode[8]==turbo&&unlock.mode[0]==chase&&unlock.mode[4]==3);
+        assert(unlock.credits==turbo+3);
+        if(replay)prize(&progress,4-1,races[4-1],replay);
+        dirty=1;
+        assert(saveNow()&&selectSlot(1,0)&&selectSlot(2,0));
+        assert(unlock.mode[8]==turbo&&unlock.mode[0]==max(chase,replay));
+        if(replay)prize(&progress,40-1,races[40-1],replay);
+        dirty=1;
+        assert(saveNow()&&selectSlot(1,0)&&selectSlot(2,0));
+        assert(unlock.mode[8]==max(turbo,replay)&&unlock.mode[0]==max(chase,replay)&&unlock.mode[4]==3);
+        assert(unlock.credits==max(turbo,replay)+3&&progress.won[40-1]==3);
+        assert(selectSlot(1,0));
+    }
+    puts("FC04/40: 64 combinations of old Turbo, Chase and replay grades, including pre-0.8.34 Standard OK");
+    // FC67 returned to Duel. Only 0.8.36 awarded Racing Line for it.
+    const DWORD versions37[]={Format0833,Format0834,Format0835,Format0836};
+    for(int v=0;v<4;v++)for(int i=0;i<3;i++)for(int prior=0;prior<=3;prior++)for(int replay=0;replay<=3;replay++){
+        const int events[]={14-1,67-1,68-1};
+        int e=events[i],old=v==3?mode0836(e):mode0835(e),now=races[e].mode;
+        Save prev={0};prev.format=versions37[v];prev.won[e]=prior;
+        if(v==3&&i!=2)prev.previousModeRewards[old]=prior;
+        fixture=_wfopen(file,L"wb");assert(fixture);
+        assert(fwrite(&prev,sizeof prev,1,fixture)==1&&fclose(fixture)==0);
+        assert(selectSlot(2,0)&&progress.format==SaveFormat);
+        assert(unlock.mode[old]==prior&&unlock.mode[now]==(old==now?prior:0)&&unlock.credits==prior);
+        if(replay)prize(&progress,e,races[e],replay);
+        dirty=1;
+        assert(saveNow()&&selectSlot(1,0)&&selectSlot(2,0));
+        assert(unlock.mode[old]==(old==now?max(prior,replay):prior));
+        assert(unlock.mode[now]==(old==now?max(prior,replay):replay));
+        if(i==1&&v<3)assert(!unlock.mode[3]);
+        assert(progress.won[e]==max(prior,replay)&&unlock.credits==max(prior,replay));
+        assert(unlock.car[races[e].car]==max(prior,replay)&&unlock.layout[races[e].track][races[e].rev]==max(prior,replay));
+        assert(selectSlot(1,0));
+    }
+    Save mixed37={Format0836};
+    mixed37.won[66]=3;mixed37.previousModeRewards[7]=1;mixed37.previousModeRewards[3]=3;
+    assert(upgrade0837(&mixed37));
+    Unlocks mixedUnlock;compute(&mixed37,&mixedUnlock);
+    assert(mixedUnlock.mode[7]==1&&mixedUnlock.mode[3]==3);
+    puts("FC14/67/68: 192 upgrade and replay cases, 0.8.33-36, mixed rewards OK");
     Save v19={Format0819};v19.won[5]=2;
     fixture=_wfopen(file,L"wb");assert(fixture);
     assert(fwrite(&v19,sizeof v19,1,fixture)==1&&fclose(fixture)==0);
@@ -332,7 +418,22 @@ static void menuTests(void){
 }
 static void distributionTests(void){
     int counts[NM]={0},directions[NT][2]={0};
-    const int expected[NM]={5,7,6,5,8,6,6,6,6,6,6,6};
+    const int expected[NM]={6,6,7,5,7,6,6,5,6,6,7,6};
+    Race oil68=races[68-1],town33=races[33-1];
+    assert(oil68.mode==0&&oil68.rev&&oil68.bots==4&&oil68.laps==9&&!strcmp(cars[oil68.car].id,"X13")&&!strcmp(tracks[oil68.track].id,"ALASC"));
+    assert(town33.mode==2&&!town33.rev&&!strcmp(cars[town33.car].id,"FOCUS_WRC")&&!strcmp(tracks[town33.track].id,"ALASA"));
+    Race f1=races[14-1],rally67=races[67-1];
+    assert(f1.mode==0&&!f1.rev&&f1.bots==4&&f1.laps==9&&!strcmp(cars[f1.car].id,"X15")&&!strcmp(tracks[f1.track].id,"DESC"));
+    assert(rally67.mode==7&&!rally67.rev&&rally67.bots==3&&rally67.laps==3&&!strcmp(cars[rally67.car].id,"FOCUS_WRC")&&!strcmp(tracks[rally67.track].id,"ALASB"));
+    Race convertible=races[4-1];
+    assert(convertible.mode==0&&!convertible.rev&&convertible.bots==4&&!strcmp(cars[convertible.car].id,"X09")&&!strcmp(tracks[convertible.track].id,"BAYA"));
+    Race svt40=races[40-1],escort50=races[50-1];
+    assert(svt40.mode==8&&svt40.rev&&svt40.bots==7&&svt40.laps==3&&!strcmp(cars[svt40.car].id,"LIGHTNING_SVT")&&!strcmp(tracks[svt40.track].id,"OVAL1F"));
+    assert(escort50.mode==4&&!escort50.rev&&escort50.laps==3&&escort50.bots==7&&!strcmp(cars[escort50.car].id,"X18")&&!strcmp(tracks[escort50.track].id,"ENGA"));
+    Race mach=races[53-1],ex=races[71-1],fx=races[45-1];
+    assert(mach.mode==7&&mach.rev&&!strcmp(cars[mach.car].id,"MACH3")&&!strcmp(tracks[mach.track].id,"ENGB"));
+    assert(ex.mode==2&&!ex.rev&&!strcmp(cars[ex.car].id,"EX")&&!strcmp(tracks[ex.track].id,"PACC"));
+    assert(fx.mode==10&&!fx.rev&&fx.laps==4&&fx.bots==3&&!strcmp(cars[fx.car].id,"F150_2004")&&!strcmp(tracks[fx.track].id,"PACB"));
     Race stockC=races[22-1];
     assert(stockC.mode==1&&stockC.rev==0&&stockC.laps==1&&!stockC.bots);
     assert(!strcmp(cars[stockC.car].id,"TAURUS_STOCK_C")&&!strcmp(tracks[stockC.track].id,"OVAL1F"));
@@ -444,6 +545,39 @@ static void separationTests(void){
         assert(!readCupCredits(0)&&!readCupCredits(2));
     }
     assert(DeleteFileW(file));
+    wcscpy_s(file,MAX_PATH,L"FR2Collection311\\Directions2.dat");
+    BYTE badges[160]={0};
+    baseCups[1][5]=baseCups[1][7]=1;
+    assert(!readCupCredits(1));
+    for(int m=Racing40;m<=TimeAttack40;m+=2){
+        for(int t=0;t<16;t++){
+            assert(!nativeSet40(badges,16,m));
+            badges[t*10+m+2]=1;
+        }
+        assert(nativeSet40(badges,16,m)&&!nativeSet40(NULL,16,m)&&!nativeSet40(badges,15,m));
+    }
+    Directions40 d={0x34314344},readBack;
+    for(int m=Racing40;m<=TimeAttack40;m+=2){
+        for(int t=0;t<NT;t++)for(int bits=0;bits<=3;bits++){
+            d.masks[m][t]=(BYTE)bits;
+            FILE *f=_wfopen(file,L"wb");assert(f&&fwrite(&d,sizeof d,1,f)==1&&!fclose(f));
+            unsigned expected=m==TimeAttack40?1u<<Racing40:0;
+            if(t==NT-1&&bits==3)expected|=1u<<m;
+            assert(readCupCredits(1)==expected&&!readCupCredits(0)&&!readCupCredits(2));
+        }
+    }
+    baseCups[1][5]=baseCups[1][7]=0;
+    assert(readCupCredits(1)==Checked40);
+    FILE *fd=_wfopen(file,L"rb");
+    assert(fd&&fread(&readBack,sizeof d,1,fd)==1&&!fclose(fd)&&!memcmp(&d,&readBack,sizeof d));
+    for(int bad=0;bad<3;bad++){
+        d.magic=bad==0?0:0x34314344;
+        d.masks[4][29]=bad==1?4:3;
+        fd=_wfopen(file,L"wb");assert(fd&&fwrite(&d,sizeof d-(bad==2),1,fd)==1&&!fclose(fd));
+        assert(!readCupCredits(1));
+    }
+    assert(DeleteFileW(file));
+    puts("Racing/Time Attack: stale flags, original badges, 30 tracks in both directions, pilot isolation, bad data OK.");
     puts("Career-only rewards, 32 independent mode combinations, read-only cup credits and isolation OK");
 }
 static void eliminationTests(void){
@@ -497,7 +631,7 @@ static void eliminationTests(void){
     assert(!crossingCut(6,2,lapped,-1,tail)&&!crossingCut(7,2,lapped,1,tail));
     assert(!cutSize(6,4,5)&&!cutSize(6,2,1)&&!cutSize(6,3,2));
     assert(!cutSize(8,5,7)&&!cutSize(8,0,0)&&!cutSize(8,2,0));
-    assert(tested==336);
+    assert(tested==392);
     printf("Elimination: %d runs (6/3 and 8/4), close finishes, changing order and duplicate cuts OK\n",tested);
 }
 static void pointsTests(void){
@@ -524,8 +658,8 @@ static void pointsTests(void){
             assert(!pointsSubmission(1,expected,board,6,0x4ae220));
         }
     }
-    assert(counts[2]==15&&counts[3]==21&&counts[5]==18&&counts[0]==165);
-    puts("Scores: 5 Catch, 7 Driving Skills, 6 Smash x 3 grades, 55 other events isolated: OK");
+    assert(counts[2]==18&&counts[3]==18&&counts[5]==18&&counts[0]==165);
+    puts("Scores: 6 Catch, 6 Driving Skills, 6 Smash x 3 grades, 55 other events isolated: OK");
 }
 static void duelTests(void){
     int count=0;
@@ -533,8 +667,8 @@ static void duelTests(void){
         for(int level=1;level<=3;level++){
             Race r=challengeRace(e,level);
             if(r.mode!=7){assert(duelResultTotal(e,r,-1,1,3)==3);continue;}
-            assert(r.laps==4&&r.bots==4);
-            assert(duelResultTotal(e,r,-1,1,3)==4);
+            assert(r.laps==3&&r.bots==3);
+            assert(duelResultTotal(e,r,-1,1,4)==3);
             for(int original=2;original<=9;original++){
                 assert(duelResultTotal(-1,r,-1,1,original)==original);
                 assert(duelResultTotal(e,r,-1,0,original)==original);
@@ -543,14 +677,16 @@ static void duelTests(void){
             count++;
         }
     }
-    assert(count==18);
-    puts("Duel: 6 events x 3 grades, 4/4 total and unchanged Collection totals 2-9 OK.");
+    assert(count==15);
+    puts("Duel: 5 events x 3 grades, 3/3 total and unchanged Collection totals 2-9 OK.");
 }
 static void gridTests(void){
     for(int event=0;event<NR;event++){
         Race original=races[event];
         for(int level=1;level<=4;level++){
             Race actual=challengeRace(event,level),expected=original;
+            if(actual.mode==0)assert(actual.bots==4&&actual.laps==9);
+            if(actual.mode==7)assert(actual.bots==3&&actual.laps==3);
             if(original.mode==2||original.mode==4){
                 expected.laps=original.mode==2&&level>=3?4:3;
                 expected.bots=level>=3?7:5;
@@ -857,7 +993,63 @@ static void themeProgressTests(void){
     }
     puts("All 16 themes: next card, credit unlocks, Hard wins and final gate OK.");
 }
+static void upgradeTests39(void){
+    const wchar_t *names[]={L"FACILE",L"MEDIO",L"DIFFICILE"};
+    BYTE seen[NC]={0};
+    int attempts=0,upgrades=0,shared=0;
+    for(int e=0;e<NR;e++){
+        Race r=races[e];
+        seen[r.car]=1;
+        for(int prior=0;prior<=3;prior++)for(int lvl=1;lvl<=4;lvl++){
+            Save save={SaveFormat};Unlocks before,after;
+            if(prior)prize(&save,e,r,prior);
+            compute(&save,&before);
+            RaceReward earned=eventReward(&before,e,lvl);
+            prize(&save,e,r,lvl);compute(&save,&after);
+            assert(earned.oldCar==prior&&after.car[r.car]==max(prior,min(lvl,3)));
+            int upgraded=upgradedCar39(earned,after.car[r.car]);
+            assert(upgraded==(prior>0&&prior<min(lvl,3)));
+            assert(!upgradedCar39(earned,prior));
+            attempts++;
+            if(!upgraded)continue;
+            upgrades++;
+            wchar_t caption[64];gradeCaption(caption,earned.level,names);
+            assert(!wcscmp(caption,earned.level==2?L"FACILE / MEDIO":L"FACILE / MEDIO / DIFFICILE"));
+            RewardPage car={1},q[NoticeLimit]={0};car.items=1;
+            carArt39(&car,r.car,"NATIVE",55,19);
+            assert(car.label[0]==55&&car.value[0]==19&&!car.choice);
+            if(r.car<35)assert(!strcmp(car.picture[0],"NATIVE"));
+            else{char art[16];sprintf_s(art,sizeof art,"F16X%02d",r.car-35);assert(!strcmp(car.picture[0],art));}
+            DWORD used=0,shown=0,cursor=0;
+            assert(addUpgrade39(q,&used,&shown,&car));
+            assert(used==1&&shown==1&&!memcmp(q,&car,sizeof car));
+            assert(!addUpgrade39(q,&used,&shown,&car)&&used==1&&shown==1);
+            assert(!startUpgrade39(q,&used,&shown,&cursor,&car));
+            cursor=1;
+            assert(startUpgrade39(q,&used,&shown,&cursor,&car)&&cursor==0&&used==1&&shown==1);
+            RewardPage other[]={{9},{7},{2},{5}};
+            memcpy(q,other,sizeof other);used=shown=4;
+            assert(addUpgrade39(q,&used,&shown,&car)&&used==5&&shown==5);
+            assert(!memcmp(q+1,other,sizeof other)&&!memcmp(q,&car,sizeof car));
+            memset(q,0,sizeof q);used=shown=NoticeLimit-1;
+            assert(!addUpgrade39(q,&used,&shown,&car)&&used==NoticeLimit-1);
+            shown=0;assert(!addUpgrade39(q,&used,&shown,&car));
+        }
+        // Winning a different card with the same model cannot grant it twice.
+        for(int alt=0;alt<NR;alt++)if(alt!=e&&races[alt].car==r.car){
+            Save save={SaveFormat};Unlocks before,after;
+            prize(&save,e,r,1);prize(&save,alt,races[alt],3);compute(&save,&before);
+            RaceReward earned=eventReward(&before,e,3);
+            prize(&save,e,r,3);compute(&save,&after);
+            assert(!upgradedCar39(earned,after.car[r.car]));shared++;
+        }
+    }
+    for(int j=0;j<NC;j++)assert(seen[j]);
+    assert(shared>0);
+    printf("FC39 vehicle notices: %d cars, %d results, %d upgrades, %d duplicate-card pairs OK\n",NC,attempts,upgrades,shared);
+}
 static void rewardTests(void){
+    upgradeTests39();
     const wchar_t *names[]={L"FACILE",L"MEDIO",L"DIFFICILE"};
     const wchar_t *grades[]={L"",L"FACILE",L"FACILE / MEDIO",L"FACILE / MEDIO / DIFFICILE"};
     assert(!strcmp(cars[races[2].car].id,"F100_1956")&&races[2].mode==10&&
@@ -1094,6 +1286,10 @@ static void freshInstallTests(void){
     assert(GetFullPathNameW(L"Personal",MAX_PATH,personal,NULL)&&ensureDir(personal));
     assert(SetEnvironmentVariableW(L"LOCALAPPDATA",user)&&SetEnvironmentVariableW(L"ProgramFiles(x86)",programs));
     assert(childPath(game,programs,L"Ford Racing 2")&&ensureDir(game));
+    wchar_t directionsPath[MAX_PATH];
+    assert(virtualDirections40(L"C:\\Local",L"C:\\Program Files (x86)\\Game"));
+    assert(directionPath40(directionsPath,1)&&!wcscmp(directionsPath,
+        L"C:\\Local\\VirtualStore\\Program Files (x86)\\Game\\SAVEDATA\\FR2Collection311\\Directions2.dat"));
     assert(initCareerStorage(game)&&localCareer);
     wcscpy_s(saved,MAX_PATH,storeDir);
     assert(selectSlot(0,0));starterMenuTest();
@@ -1127,7 +1323,61 @@ static void freshInstallTests(void){
     assert(initCareerStorage(game)&&selectSlot(1,0));starterMenuTest();leaveStorage();
     puts("Fresh and overwritten pilots: 3 starters in 3 native groups, 3 slots, protected and writable installations, legacy and isolation OK");
 }
+static void prizeTests40(void){
+    for(int pass=0;pass<2;pass++){
+        Save s={SaveFormat};Unlocks u;compute(&s,&u);
+        int totals[4]={0};
+        for(int level=pass?3:1;level<=3;level++)for(int i=0;i<NR;i++){
+            int e=pass?NR-1-i:i;
+            Unlocks old=u;
+            prize(&s,e,races[e],level);compute(&s,&u);
+            Notices40 a;
+            detect40(&a,&old.awards,old.challengeTrophy,&u);
+            RewardPage q[10]={0};
+            DWORD used=9,shown=9,cursor=0;
+            q[8].kind=7;
+            int first=append40(&a,q,&used,&shown,&cursor);
+            assert(first==!!a.count&&q[8].kind==7&&used==shown&&used==9+first);
+            assert(!append40(&a,q,&used,&shown,&cursor));
+            if(first){
+                assert(q[9].kind==5&&q[9].items==1&&q[9].label[1]==TokenTag);
+                assert(q[9].value[1]==(DWORD)a.entries[0].title&&q[9].picture[0]==a.entries[0].picture);
+                cursor=shown;
+                assert(append40(&a,q,&used,&shown,&cursor)==a.count-first);
+                if(a.count>1)assert(!cursor&&used==a.count-1);
+            }
+            for(int j=0;j<a.count;j++){
+                Prize40 *p=a.entries+j;
+                assert(p->title[0]&&heading40(p->type)[0]);
+                if(p->type==Shield40)assert(!strncmp(p->picture,"HD_SHD_",7)&&level==(pass?3:1));
+                else if(p->type==Competition40)assert(!strncmp(p->picture,"HD_CMP_",7)&&level==(pass?3:2));
+                else assert(p->type==Trophy40&&!strcmp(p->picture,"Chall")&&level==3);
+                totals[p->type]++;
+            }
+            assert(a.next==a.count);
+            detect40(&a,&u.awards,u.challengeTrophy,&u);assert(!a.count);
+        }
+        assert(totals[Shield40]==7&&totals[Competition40]==14&&totals[Trophy40]==1);
+        Awards empty={0};Notices40 all;
+        detect40(&all,&empty,0,&u);assert(all.count==22);
+        RewardPage pages[11]={0};pages[10].kind=42;
+        DWORD shown=10,used=10,cursor=2;
+        assert(!append40(&all,pages,&used,&shown,&cursor)&&!all.next);
+        for(int j=0;j<3;j++){
+            cursor=shown;
+            assert(append40(&all,pages,&used,&shown,&cursor)==(j==2?2:10));
+            assert(!cursor&&used==shown&&pages[10].kind==42);
+        }
+        assert(pages[1].value[0]==Trophy40&&!append40(&all,pages,&used,&shown,&cursor));
+    }
+    puts("73 events: gradual and direct Hard, 7 badges, 14 competition cups, one Challenge trophy, repeat and queue overflow OK.");
+}
 int main(void){
+    for(int e=0;e<NR;e++)for(int lvl=1;lvl<=4;lvl++)
+        assert(driftGrade38(e,races[e],lvl)==(e==68?lvl:0));
+    assert(!strcmp(cars[races[68].car].id,"X14")&&!strcmp(tracks[races[68].track].id,"PACA")&&races[68].rev==1);
+    assert(!driftGrade38(-1,races[68],3)&&!driftGrade38(68,races[68],5));
+    puts("OK FC69: Escort RS2000, White Sands reverse, career level isolated across all 73 events");
     for(fcTestLanguage=0;fcTestLanguage<9;fcTestLanguage++){
         for(unsigned j=0;j<ARRAYSIZE(fcLabels);j++)
             assert(fcText(fcLabels[j][3])[0]&&!wcscmp(fcText(fcLabels[j][3]),fcLabels[j][fcTestLanguage]));
@@ -1138,7 +1388,8 @@ int main(void){
         }
     }
     fcTestLanguage=3;
-    puts("OK FC 0.8.32 multilingual text and race menus, nine languages");
+    prizeTests40();
+    puts("OK FC 0.8.40 multilingual text and race menus, nine languages");
     for(int id=0;id<NC;id++){
         const char *s=vehiclePrize(id,"original");
         if(id<35)assert(!strcmp(s,"original"));

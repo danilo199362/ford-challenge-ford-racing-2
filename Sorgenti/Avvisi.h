@@ -27,6 +27,36 @@ typedef struct {
 } RewardPage;
 C_ASSERT(sizeof(RewardPage)==36);
 
+/* Higher vehicle grades have their own notice even when FR2 has already
+   unlocked the model. Compare the car's best across all events, not just
+   this card. Super Hard does not add a fourth vehicle grade. */
+static int upgradedCar39(RaceReward r,int current){
+    return r.car>=0&&r.car<NC&&r.oldCar>0&&r.oldCar<r.level&&
+           r.level<=3&&current==r.level;
+}
+static void carArt39(RewardPage *q,int car,const char *picture,DWORD label,DWORD value){
+    q->picture[0]=vehiclePrize(car,picture);
+    q->label[0]=label;
+    q->value[0]=value;
+}
+/* Prepend a missing stock type 1 page. Keep all other rewards in order
+   and leave the last slot free for the post-race shield. */
+static int addUpgrade39(RewardPage *q,DWORD *used,DWORD *shown,const RewardPage *page){
+    if(*used!=*shown||*used>=NoticeLimit-1||page->kind!=1||page->items!=1)return 0;
+    for(DWORD i=0;i<*used;i++)if(q[i].kind==1)return 0;
+    memmove(q+1,q,*used*sizeof *q);
+    q[0]=*page;
+    ++*used;++*shown;
+    return 1;
+}
+/* Some results skip native reward construction entirely. Start a new
+   queue only if the previous one is empty or fully acknowledged. */
+static int startUpgrade39(RewardPage *q,DWORD *used,DWORD *shown,DWORD *cursor,const RewardPage *page){
+    if(*cursor!=*shown||*shown!=*used||*used>NoticeLimit||page->kind!=1||page->items!=1)return 0;
+    *cursor=*used=*shown=0;
+    return addUpgrade39(q,used,shown,page);
+}
+
 /* Keep the stock type-7 unlock page even if the native Racing reward
    was already earned. Never emit it twice on a replay or grade upgrade. */
 static void bindDriftNotice(RewardPage *queue,DWORD *used,DWORD *shown,int oldMode){
@@ -180,4 +210,60 @@ static int appendAwards(NewAwards *a,RewardPage *queue,DWORD *used,DWORD *shown,
     *shown=*used;
     a->token=a->medal=0;
     return count;
+}
+
+/* Only the transition matters. Keep stable text and art until the last OK.
+   One event can close a series and several competitions at the same time. */
+enum { Shield40=1, Competition40, Trophy40 };
+typedef struct {
+    int type;
+    char picture[16];
+    wchar_t title[64];
+} Prize40;
+typedef struct {
+    int next,count;
+    Prize40 entries[SeriesCount+CompetitionCount+1];
+} Notices40;
+static const wchar_t *heading40(int type){
+    switch(type){
+    case Shield40:return fcText(L"HAI VINTO LO SCUDETTO");
+    case Competition40:return fcText(L"HAI VINTO UNA COPPA COMPETIZIONE");
+    case Trophy40:return fcText(L"HAI VINTO IL TROFEO FORD CHALLENGE");
+    default:return fcText(L"HAI SBLOCCATO UN NUOVO GETTONE");
+    }
+}
+static void prize40(Notices40 *out,int type,const wchar_t *title,const char *prefix,const char *key){
+    Prize40 *p=&out->entries[out->count++];
+    p->type=type;
+    sprintf_s(p->picture,sizeof p->picture,"%s%s",prefix,key);
+    wcscpy_s(p->title,ARRAYSIZE(p->title),fcText(title));
+    _wcsupr_s(p->title,ARRAYSIZE(p->title));
+}
+static void detect40(Notices40 *out,const Awards *before,int hadTrophy,const Unlocks *after){
+    out->count=out->next=0;
+    for(int i=0;i<SeriesCount;i++)
+        if(before->seriesWins[i]<TokensPerSeries&&after->awards.seriesWins[i]==TokensPerSeries)
+            prize40(out,Shield40,series[i].title,"HD_SHD_",series[i].shield);
+    for(int i=0;i<CompetitionCount;i++)
+        if(!cupComplete(before,i)&&cupComplete(&after->awards,i))
+            prize40(out,Competition40,competitions[i].title,"HD_CMP_",competitions[i].image);
+    if(!hadTrophy&&after->challengeTrophy)
+        prize40(out,Trophy40,L"FORD CHALLENGE","","Chall");
+}
+/* Append only after the native queue has been built, including the stock
+   shield. When full, wait for the last OK before reusing its ten slots. */
+static int append40(Notices40 *a,RewardPage *queue,DWORD *used,DWORD *shown,DWORD *cursor){
+    if(a->next>=a->count||*used!=*shown||*cursor>*shown||*used>NoticeLimit)return 0;
+    if(*cursor==*shown)*cursor=*shown=*used=0;
+    int start=a->next;
+    while(a->next<a->count&&*used<NoticeLimit){
+        Prize40 *p=&a->entries[a->next++];
+        RewardPage *q=queue+(*used)++;
+        memset(q,0,sizeof *q);
+        q->kind=5;q->items=1;q->picture[0]=p->picture;
+        q->label[1]=TokenTag;q->value[1]=(DWORD)p->title;
+        q->value[0]=p->type;
+    }
+    *shown=*used;
+    return a->next-start;
 }
